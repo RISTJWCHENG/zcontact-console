@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2a">
+  <title>zcontact Console</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="mark">z</span><span>zcontact<small>Console</small></span></a>
+    <nav id="nav" aria-label="Dashboard navigation"></nav>
+    <div class="account">
+      <small class="hosting-note">100% hosted on Internet Computer</small>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><span id="breadcrumb">Console / Overview</span><div class="top-actions"><button id="search" type="button" aria-label="Search" title="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/></svg></button>
+      <details class="profile-menu">
+        <summary id="avatar" aria-label="Account options" title="Account options"><span class="portrait" aria-hidden="true"></span><img hidden alt=""></summary>
+        <div class="profile-options">
+          <button id="change-photo" type="button">Change profile picture</button>
+          <button id="login-toggle" type="button">Log out</button>
+        </div>
+      </details>
+      <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </div></header>
+    <div class="content">
+      <section class="page-head"><div><h1 id="title"></h1><p id="subtitle"></p></div></section>
+      <p class="notice" role="status" id="notice"></p>
+      <div id="view"></div>
+    </div>
+  </main>
+  <dialog id="dialog">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <footer><button value="close" class="secondary" formnovalidate autofocus>Close</button><button id="confirm" value="confirm" class="primary">Confirm</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

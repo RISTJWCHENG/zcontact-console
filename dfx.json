@@ -1,0 +1,10 @@
+{
+  "canisters": {
+    "zcontact-console": {
+      "type": "assets",
+      "source": [
+        "public"
+      ]
+    }
+  }
+}

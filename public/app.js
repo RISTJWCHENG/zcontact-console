@@ -2,12 +2,36 @@ import { datasets, incidentDetails, presets } from "./demo.js";
 
 const groups = {
   Workspace: { overview: "Overview", settings: "App Presets" },
+  Observability: { resources: "Resources", tracing: "Tracing", logging: "Logging", metrics: "Metrics" },
   Directory: { users: "Users", groups: "Groups", communities: "Communities", channels: "Channels" },
   Operations: { incidents: "Operational Alerts", canisters: "Canisters", shards: "Shards", archives: "Archives", quotas: "Quotas" },
   "Moderation & Access": { bans: "Community Bans", security: "Roles & Permissions", audit: "Audit Log" }
 };
 const labels = Object.assign({}, ...Object.values(groups));
 const state = { tables: structuredClone(datasets), settings: structuredClone(presets) };
+// Each simulated trace and its log entries describe the same delivery.
+const deliveries = [
+  ["msg-001", "11:00:02", 12, 31, 45, true],
+  ["msg-002", "11:01:14", 17, 2140, 62, true],
+  ["msg-003", "11:02:36", 15, 58, 2000, false]
+];
+state.tables.tracing = {
+  description: "Simulated message traces · Dec 1, 2026 UTC. Select a delivery to inspect its stages.",
+  fields: ["Message ID", "Started (UTC)", "Status", "Total (ms)", "Gateway (ms)", "Queue (ms)", "Inbox write (ms)"],
+  rows: deliveries.map(([id, start, gateway, queue, write, ok]) =>
+    [id, start, ok ? "Delivered" : "Failed", gateway + queue + write, gateway, queue, write])
+};
+state.tables.logging = {
+  description: "Simulated application events · Dec 1, 2026 UTC. Search by message ID or service.",
+  fields: ["Message ID", "Time (UTC)", "Service", "Level", "Event"],
+  rows: deliveries.flatMap(([id, start, gateway, queue, write, ok]) => {
+    const startMs = Date.parse("2026-12-01T" + start + "Z");
+    return [[gateway, "Gateway", "Info", "Message accepted"],
+      [gateway + queue, "Queue", queue > 2000 ? "Warning" : "Info", "Message dequeued"],
+      [gateway + queue + write, "Inbox", ok ? "Info" : "Error", ok ? "Write completed" : "Write timed out"]]
+      .map(([offset, service, level, event]) => [id, new Date(startMs + offset).toISOString().slice(11, 23), service, level, event]);
+  }).reverse()
+};
 const incidentPolicies = {
   "Low cycles": ["Warning", "The canister is below the demo cycles threshold.", "Check cycles and recent consumption."],
   Degraded: ["Warning", "Requests may be slower or fail intermittently.", "Check the service and its upstream dependencies."],
@@ -90,6 +114,10 @@ for (const [section, pages] of Object.entries(groups)) {
 const rail = document.querySelector("#module-rail");
 const pageFilter = document.querySelector("#page-filter");
 for (const [key,label,path] of [
+  ["resources","Resources","M3 9h8v11H3z M14 3h7v7h-7z M14 13h7v7h-7z"],
+  ["tracing","Tracing","M4 3h5v5H4z M15 16h5v5h-5z M6.5 8v3a3 3 0 0 0 3 3h5a3 3 0 0 1 3 2"],
+  ["logging","Logging","M5 3h9l5 5v13H5z M14 3v6h5 M8 12l3 2-3 2 M13 17h3"],
+  ["metrics","Metrics","M3 18a9 9 0 1 1 18 0 M12 15l4-6 M5 18h14"],
   ["overview","Overview","M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z"],
   ["users","Directory","M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5"],
   ["channels","Channels","M8 3 6 21 M17 3l-2 18 M3 9h18 M2 15h18"],
@@ -216,6 +244,12 @@ function recordDetails(key, row) {
   const detail = element("dl");
   for (const [index, field] of fields.entries()) detail.append(element("dt", field), element("dd", format(row[index])));
   body.append(detail);
+  if (key === "tracing" || key === "logging") {
+    const target = key === "tracing" ? "logging" : "tracing";
+    const related = filteredLink(target, target === "logging" ? "View message logs" : "View message trace", row[0], "Message ID");
+    related.onclick = () => dialog.close();
+    body.append(related);
+  }
   const community = key === "communities" || key === "bans" ? row[0] : key === "channels" ? row[1] : null;
   if (community) {
     const related = element("div", undefined, "related");
@@ -1194,11 +1228,11 @@ function directory(key, params) {
   const { fields, rows } = state.tables[key];
   search.value = params.get("q") ?? "";
   let relatedField = fields.indexOf(params.get("field"));
-  const filterField = key === "incidents" ? "Severity" : "Status";
+  const filterField = { incidents: "Severity", logging: "Level" }[key] ?? "Status";
   const statusIndex = fields.indexOf(filterField);
   const status = element("select");
   status.setAttribute("aria-label", "Filter by " + filterField.toLowerCase());
-  status.add(new Option(key === "incidents" ? "All severities" : "All statuses", ""));
+  status.add(new Option({ incidents: "All severities", logging: "All levels" }[key] ?? "All statuses", ""));
   if (statusIndex >= 0) {
     for (const value of [...new Set(rows.map(row => row[statusIndex]))].sort()) status.add(new Option(value, value));
     controls.append(status);
@@ -1544,6 +1578,8 @@ function render(message = "") {
   document.querySelector("#breadcrumb").textContent = "Console / " + labels[key];
   document.querySelector("#title").textContent = labels[key];
   document.querySelector("#subtitle").textContent = {
+    resources: "Browse simulated infrastructure inventory and inspect individual resources.",
+    metrics: "Explore simulated service health, message volume and delivery latency.",
     overview: "Monitor your social platform, infrastructure, and administrative activity.",
     settings: "Manage the default appearance, navigation, and privacy preferences for zcontact."
   }[key] ?? state.tables[key].description;
@@ -1554,7 +1590,19 @@ function render(message = "") {
   notice.textContent = message;
   view.replaceChildren();
   if (key === "overview") overview();
-  else if (key === "settings") settings();
+  else if (key === "resources") {
+    const cards = element("div", undefined, "metrics");
+    for (const resource of ["canisters", "shards", "archives", "quotas"]) {
+      const card = link(resource, "");
+      card.className = "metric";
+      card.append(element("span", labels[resource]), element("strong", format(state.tables[resource].rows.length)), element("small", "View records →"));
+      cards.append(card);
+    }
+    view.append(cards);
+  } else if (key === "metrics") {
+    const busiest = [...state.tables.shards.rows].sort((a, b) => parseInt(b[3], 10) - parseInt(a[3], 10));
+    view.append(serviceHealth(busiest), trafficChart(), latencyTrend());
+  } else if (key === "settings") settings();
   else directory(key, new URLSearchParams(query));
 }
 

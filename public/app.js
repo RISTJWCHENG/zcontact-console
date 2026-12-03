@@ -983,6 +983,37 @@ function serviceHealth(shards) {
   return panel;
 }
 
+function latencyTrend() {
+  const panel = element("section", undefined, "panel latency-trend");
+  const rows = activityMetrics.latency.values.slice(-7);
+  panel.append(element("h2", "Inbox delivery latency"), element("p", "Last 7 simulated days · milliseconds"));
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 640 116");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Inbox delivery latency over seven days. Median " + rows[0][0] + " to " + rows.at(-1)[0] + " milliseconds, p95 " + rows[0][1] + " to " + rows.at(-1)[1] + " milliseconds.");
+  function add(tag, attrs, value) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key,val] of Object.entries(attrs)) node.setAttribute(key,val);
+    if (value) node.textContent = value;
+    svg.append(node);
+  }
+  for (const tick of [0,200,400]) {
+    const y = 94 - tick / 5;
+    add("line", {x1:35,x2:632,y1:y,y2:y,stroke:"var(--plot-grid)"});
+    add("text",{x:28,y:y+3,"text-anchor":"end"},String(tick));
+  }
+  for (const [series,color] of ["var(--plot-direct)","var(--plot-community)"].entries()) {
+    const points = rows.map((row,i) => (40+98*i)+","+(94-row[series]/5)).join(" ");
+    add("polyline",{points,stroke:color,fill:"none","stroke-width":2.4});
+  }
+  const dates = activityDates.slice(-7);
+  dates.forEach((date,i) => add("text",{x:40+98*i,y:112,"text-anchor":"middle"},weekday.format(date)));
+  const legend = element("div", undefined, "chart-key");
+  legend.append(element("span","Median (p50)", "direct-key"),element("span","Slow deliveries (p95)", "community-key"));
+  panel.append(svg,legend);
+  return panel;
+}
+
 function overview() {
   const grid = element("div", undefined, "metrics");
   for (const [label, value, key] of [
@@ -1051,7 +1082,9 @@ function overview() {
     { name: "Degraded", count: canisters.filter(row => row[4] === "Degraded").length, color: "#b47b25", field: "Status" },
     { name: "Offline", count: canisters.filter(row => row[4] === "Offline").length, color: "#cb4562", field: "Status" }
   ], "canisters"));
-  view.append(serviceHealth(busiest), grid, charts, panels, incidents, recent);
+  const board = element("div", undefined, "monitor-board");
+  board.append(charts, latencyTrend(), panels);
+  view.append(serviceHealth(busiest), grid, board, incidents, recent);
 }
 
 function addLabel(form, title, input) {

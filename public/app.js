@@ -87,6 +87,36 @@ for (const [section, pages] of Object.entries(groups)) {
   nav.append(list);
 }
 
+const rail = document.querySelector("#module-rail");
+const pageFilter = document.querySelector("#page-filter");
+for (const [key,label,path] of [
+  ["overview","Overview","M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z"],
+  ["users","Directory","M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5"],
+  ["channels","Channels","M8 3 6 21 M17 3l-2 18 M3 9h18 M2 15h18"],
+  ["canisters","Canisters","M4 5h16v6H4z M4 14h16v6H4z M7 8h2 M7 17h2"],
+  ["shards","Shards","M12 2l8 5-8 5-8-5z M4 12l8 5 8-5 M4 17l8 5 8-5"],
+  ["incidents","Alerts","M12 3 2 20h20z M12 9v5 M12 16v1"],
+  ["audit","Audit","M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"],
+  ["settings","Presets","M3 7h18 M3 17h18 M8 4v6 M16 14v6"]
+]) {
+  const item = link(key, "");
+  const icon = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  icon.setAttribute("viewBox","0 0 24 24");
+  icon.setAttribute("aria-hidden","true");
+  const glyph = document.createElementNS(icon.namespaceURI,"path");
+  glyph.setAttribute("d",path);
+  icon.append(glyph);
+  item.append(icon, element("span",label));
+  rail.append(item);
+}
+pageFilter.oninput = () => {
+  const term = pageFilter.value.trim().toLowerCase();
+  for (const section of nav.children) {
+    for (const item of section.querySelectorAll("a")) item.hidden = !item.textContent.toLowerCase().includes(term);
+    section.hidden = !section.querySelector("a:not([hidden])");
+  }
+};
+
 function audit(action, target, reason) {
   const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(new Date());
   state.tables.audit.rows.unshift([action, target, "demo-admin", reason, date]);
@@ -1481,20 +1511,21 @@ const monitorToggle = element("button", "Monitor view", "secondary");
 monitorToggle.type = "button";
 monitorToggle.id = "monitor-view";
 document.querySelector(".page-head").append(monitorToggle);
-let monitorPreferred = localStorage.getItem("monitor-view") !== "off";
+let monitorPreferred = localStorage.getItem("console-workbench-theme") !== "off";
 function displayMonitor(active) {
   document.body.classList.toggle("monitor-view", active);
   monitorToggle.setAttribute("aria-pressed", String(active));
 }
 monitorToggle.onclick = () => {
   monitorPreferred = !monitorPreferred;
-  localStorage.setItem("monitor-view", monitorPreferred ? "on" : "off");
+  localStorage.setItem("console-workbench-theme", monitorPreferred ? "on" : "off");
   displayMonitor(monitorPreferred);
 };
 function render(message = "") {
   accountToggle.textContent = demoSignedIn ? "Log out" : "Log in";
   changePhoto.hidden = !demoSignedIn;
   nav.hidden = !demoSignedIn;
+  rail.hidden = pageFilter.hidden = !demoSignedIn;
   document.querySelector("#search").hidden = !demoSignedIn;
   if (!demoSignedIn) {
     monitorToggle.hidden = true;
@@ -1508,15 +1539,15 @@ function render(message = "") {
   }
   const [route, query] = location.hash.slice(1).split("?", 2);
   const key = Object.hasOwn(labels, route) ? route : "overview";
-  monitorToggle.hidden = key !== "overview";
-  displayMonitor(key === "overview" && monitorPreferred);
+  monitorToggle.hidden = false;
+  displayMonitor(monitorPreferred);
   document.querySelector("#breadcrumb").textContent = "Console / " + labels[key];
   document.querySelector("#title").textContent = labels[key];
   document.querySelector("#subtitle").textContent = {
     overview: "Monitor your social platform, infrastructure, and administrative activity.",
     settings: "Manage the default appearance, navigation, and privacy preferences for zcontact."
   }[key] ?? state.tables[key].description;
-  for (const anchor of nav.querySelectorAll("a")) {
+  for (const anchor of document.querySelectorAll("#nav a, #module-rail a")) {
     if (anchor.hash === "#" + key) anchor.setAttribute("aria-current", "page");
     else anchor.removeAttribute("aria-current");
   }

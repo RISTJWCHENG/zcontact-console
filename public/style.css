@@ -580,3 +580,25 @@ body.monitor-view { background: #15191f; }
 .monitor-view .profile-options { --control-ink: #41465b; }
 .monitor-view .alert-charts > section { border-color: var(--line); }
 .monitor-view #view .range-rail input { background: transparent; }
+.latency-trend { display: none; }
+.monitor-view .latency-trend { display: block; min-width: 0; }
+.latency-trend svg { display: block; width: 100%; max-height: 190px; margin: 10px 0 6px; }
+.latency-trend svg text { fill: var(--muted); font: 10px system-ui, sans-serif; }
+.monitor-view .monitor-board { display: grid; gap: 10px; margin-bottom: 10px; }
+.monitor-view .monitor-board > :is(.chart-grid,.overview-grid) { display: contents; }
+.monitor-view .monitor-board .panel { min-width: 0; }
+.monitor-view .monitor-board .traffic-chart { grid-column: auto; }
+@media (min-width: 1280px) {
+  .monitor-view .monitor-board {
+    grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr);
+    grid-template-areas: "activity fleet" "latency load" "alerts health";
+  }
+  .monitor-view .monitor-board .traffic-chart { grid-area: activity; }
+  .monitor-view .monitor-board .latency-trend { grid-area: latency; }
+  .monitor-view .monitor-board .alert-panel { grid-area: alerts; }
+  .monitor-view .monitor-board .distribution:not(.alert-panel) { grid-area: fleet; }
+  .monitor-view .monitor-board .chart { grid-area: load; }
+  .monitor-view .monitor-board .resources { grid-area: health; }
+  .monitor-view .monitor-board .chart-heading { flex-wrap: wrap; }
+  .monitor-view .monitor-board .distribution-graphic { grid-template-columns: minmax(0,1fr); }
+}

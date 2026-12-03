@@ -602,3 +602,30 @@ body.monitor-view { background: #15191f; }
   .monitor-view .monitor-board .chart-heading { flex-wrap: wrap; }
   .monitor-view .monitor-board .distribution-graphic { grid-template-columns: minmax(0,1fr); }
 }
+
+#module-rail { display: none; }
+#page-filter { min-width: 0; width: 100%; background: #232933; color: #eef0f6; border-color: #3a424e; }
+#page-filter::placeholder { color: #a4afbf; }
+#nav [hidden], #module-rail[hidden], #page-filter[hidden] { display: none; }
+@media (min-width: 960px) {
+  body { grid-template-columns: 72px 218px minmax(0,1fr); }
+  #module-rail { display: flex; flex-direction: column; align-items: stretch; position: sticky; top: 0; align-self: start; height: 100dvh; overflow-y: auto; gap: 5px; background: #17191e; padding: 18px 5px; border-right: 1px solid #363940; }
+  #module-rail a { display: grid; place-items: center; gap: 4px; padding: 9px 1px; border-radius: 6px; color: #bdc3cf; font-size: 10px; text-decoration: none; }
+  #module-rail a:is(:hover,[aria-current=page]) { background: #30343c; color: #fff; }
+  #module-rail svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .sidebar { grid-column: 2; background: #1c1f25; padding: 18px 12px; gap: 14px; }
+  main { grid-column: 3; min-width: 0; }
+}
+.monitor-view main { --page-background: #17191d; }
+.monitor-view .content { max-width: none; padding: 14px clamp(12px,1.3vw,24px); }
+.monitor-view .page-head h1 { font-size: 24px; }
+.monitor-view .page-head { align-items: center; }
+.monitor-view .metric,.monitor-view .panel { border-radius: 6px; background: #24272d; }
+.monitor-view .topbar { background: #202227; }
+.monitor-view #view:has(>.monitor-board) { display: flex; flex-direction: column; }
+.monitor-view .monitor-board { order: -1; }
+.monitor-view .monitor-board h2 { font-size: 15px; }
+.monitor-view .panel th { background: #292e35; color: #eef1f7; }
+.monitor-view #view tbody tr:hover { background: #30343b; }
+.monitor-view :is(.settings-grid,.directory-panel,.preset-preview) label { color: #c3cad4; }
+@media (max-width: 700px) { #page-filter { max-width: 230px; } }

@@ -11,12 +11,7 @@
 <body>
   <nav id="module-rail" aria-label="Console shortcuts"></nav>
   <aside class="sidebar">
-    <a class="brand" href="#overview"><svg class="mark" viewBox="48 0 405 405" preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M66 183l68-28 11 26-67 28z M130 146l124-52 21 51-126 48z M250 86l95-39 27 65-96 40z"/>
-      <circle cx="210" cy="167" r="22" fill="#17191e"/>
-      <path d="M210 190v199m-51 0 51-199 52 199"/>
-      <g transform="rotate(-23 410 55)" stroke="#c1b6ff" stroke-width="7"><circle cx="410" cy="55" r="16"/><ellipse cx="410" cy="55" rx="31" ry="7"/></g>
-    </svg><span>zcontact<small>Console</small></span></a>
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true">z</span><span>zcontact<small>Console</small></span></a>
     <input id="page-filter" type="search" aria-label="Filter pages" placeholder="Find a page…">
     <nav id="nav" aria-label="Dashboard navigation"></nav>
     <div class="account">
@@ -24,7 +19,12 @@
     </div>
   </aside>
   <main>
-    <header class="topbar"><span id="breadcrumb">Console / Overview</span><div class="top-actions"><button id="search" type="button" aria-label="Search" title="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/></svg></button>
+    <header class="topbar"><div class="breadcrumb-group"><svg class="telescope" viewBox="48 0 405 405" preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M66 183l68-28 11 26-67 28z M130 146l124-52 21 51-126 48z M250 86l95-39 27 65-96 40z"/>
+      <circle cx="210" cy="167" r="22" fill="#17191e"/>
+      <path d="M210 190v199m-51 0 51-199 52 199"/>
+      <g transform="rotate(-23 410 55)" stroke="#c1b6ff" stroke-width="7"><circle cx="410" cy="55" r="16"/><ellipse cx="410" cy="55" rx="31" ry="7"/></g>
+    </svg><span id="breadcrumb">Console / Overview</span></div><div class="top-actions"><button id="search" type="button" aria-label="Search" title="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/></svg></button>
       <details class="profile-menu">
         <summary id="avatar" aria-label="Account options" title="Account options"><span class="portrait" aria-hidden="true"></span><img hidden alt=""></summary>
         <div class="profile-options">

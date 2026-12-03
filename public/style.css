@@ -18,7 +18,7 @@ button { cursor: pointer; }
 .sidebar { background: #111a2a; color: #dbe3f4; padding: 27px 16px 18px; display: flex; flex-direction: column; gap: 27px; position: sticky; top: 0; align-self: start; min-height: 100vh; }
 .brand { display: flex; align-items: center; gap: 12px; color: white; font-size: 23px; font-weight: 720; padding: 0 8px; line-height: 1.15; }
 .brand:hover { text-decoration: none; }
-.mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #aca2ff; color: #151632; font-size: 26px; }
+.mark { display: block; width: 30px; height: 30px; flex: none; color: #e6e9f2; }
 .brand small, .workspace small { display: block; color: #a7b3cd; font-size: 11px; font-weight: 500; margin-top: 4px; }
 nav { display: grid; gap: 16px; }
 .nav-group p { color: #9cacc9; margin: 0 0 4px; padding: 0 10px; text-transform: uppercase; letter-spacing: .1em; font-size: 10px; font-weight: 700; }

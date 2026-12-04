@@ -176,7 +176,19 @@ fold.onclick = () => {
   setSidebarCollapsed(collapsed);
   localStorage.setItem("console-sidebar-collapsed", String(collapsed));
 };
-rail.append(shortcuts, fold);
+const railViewport = element("div", undefined, "rail-viewport");
+railViewport.append(shortcuts);
+rail.append(railViewport, fold);
+function updateRailFades() {
+  const remaining = shortcuts.scrollHeight - shortcuts.clientHeight - shortcuts.scrollTop;
+  railViewport.classList.toggle("more-above", shortcuts.scrollTop > 1);
+  railViewport.classList.toggle("more-below", remaining > 1);
+}
+shortcuts.addEventListener("scroll", updateRailFades, { passive: true });
+const railSizer = new ResizeObserver(updateRailFades);
+railSizer.observe(shortcuts);
+for (const group of shortcuts.children) railSizer.observe(group);
+updateRailFades();
 const noPages = element("p", "No matching pages.");
 noPages.setAttribute("role", "status");
 nav.after(noPages);

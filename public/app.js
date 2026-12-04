@@ -106,6 +106,7 @@ function link(key, label = labels[key]) {
 const nav = document.querySelector("#nav");
 for (const [section, pages] of Object.entries(groups)) {
   const list = element("section", undefined, "nav-group");
+  list.dataset.module = section;
   list.append(element("p", section));
   for (const key of Object.keys(pages)) list.append(link(key));
   nav.append(list);
@@ -113,21 +114,20 @@ for (const [section, pages] of Object.entries(groups)) {
 
 const rail = document.querySelector("#module-rail");
 const pageFilter = document.querySelector("#page-filter");
-for (const [key,label,path] of [
-  ["resources","Resources","M3 9h8v11H3z M14 3h7v7h-7z M14 13h7v7h-7z"],
-  ["tracing","Tracing","M4 3h5v5H4z M15 16h5v5h-5z M6.5 8v3a3 3 0 0 0 3 3h5a3 3 0 0 1 3 2"],
-  ["logging","Logging","M5 3h9l5 5v13H5z M14 3v6h5 M8 12l3 2-3 2 M13 17h3"],
-  ["metrics","Metrics","M3 18a9 9 0 1 1 18 0 M12 15l4-6 M5 18h14"],
-  ["overview","Overview","M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z"],
-  ["users","Directory","M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5"],
-  ["channels","Channels","M8 3 6 21 M17 3l-2 18 M3 9h18 M2 15h18"],
-  ["canisters","Canisters","M4 5h16v6H4z M4 14h16v6H4z M7 8h2 M7 17h2"],
-  ["shards","Shards","M12 2l8 5-8 5-8-5z M4 12l8 5 8-5 M4 17l8 5 8-5"],
-  ["incidents","Alerts","M12 3 2 20h20z M12 9v5 M12 16v1"],
-  ["audit","Audit","M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"],
-  ["settings","Presets","M3 7h18 M3 17h18 M8 4v6 M16 14v6"]
-]) {
-  const item = link(key, "");
+const desktopNav = window.matchMedia("(min-width: 960px)");
+let currentModule = "Workspace";
+const moduleIcons = {
+  Workspace: "M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z",
+  Observability: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0z",
+  Directory: "M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5",
+  Operations: "M4 5h16v6H4z M4 14h16v6H4z M7 8h2 M7 17h2",
+  "Moderation & Access": "M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z M8 12l3 3 5-6"
+};
+rail.setAttribute("aria-label", "Console modules");
+for (const [label, pages] of Object.entries(groups)) {
+  const item = link(Object.keys(pages)[0], "");
+  item.dataset.module = label;
+  const path = moduleIcons[label];
   const icon = document.createElementNS("http://www.w3.org/2000/svg","svg");
   icon.setAttribute("viewBox","0 0 24 24");
   icon.setAttribute("aria-hidden","true");
@@ -137,13 +137,31 @@ for (const [key,label,path] of [
   item.append(icon, element("span",label));
   rail.append(item);
 }
-pageFilter.oninput = () => {
+const noPages = element("p", "No matching pages.");
+noPages.setAttribute("role", "status");
+nav.after(noPages);
+function filterNavigation() {
   const term = pageFilter.value.trim().toLowerCase();
+  let any = false;
   for (const section of nav.children) {
     for (const item of section.querySelectorAll("a")) item.hidden = !item.textContent.toLowerCase().includes(term);
-    section.hidden = !section.querySelector("a:not([hidden])");
+    section.hidden = term ? !section.querySelector("a:not([hidden])")
+      : desktopNav.matches && section.dataset.module !== currentModule;
+    if (!section.hidden) any = true;
   }
-};
+  noPages.hidden = nav.hidden || any;
+}
+function clearPageSearch() {
+  pageFilter.value = "";
+  filterNavigation();
+}
+pageFilter.oninput = filterNavigation;
+desktopNav.addEventListener("change", filterNavigation);
+for (const navigation of [nav, rail]) {
+  navigation.addEventListener("click", event => {
+    if (event.target.closest("a") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) clearPageSearch();
+  });
+}
 
 function audit(action, target, reason) {
   const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(new Date());
@@ -1669,6 +1687,7 @@ function render(message = "") {
   rail.hidden = pageFilter.hidden = !demoSignedIn;
   document.querySelector("#search").hidden = !demoSignedIn;
   if (!demoSignedIn) {
+    clearPageSearch();
     monitorToggle.hidden = true;
     displayMonitor(false);
     document.querySelector("#title").textContent = "Signed out";
@@ -1690,7 +1709,13 @@ function render(message = "") {
     overview: "Monitor your social platform, infrastructure, and administrative activity.",
     settings: "Manage the default appearance, navigation, and privacy preferences for zcontact."
   }[key] ?? state.tables[key].description;
-  for (const anchor of document.querySelectorAll("#nav a, #module-rail a")) {
+  currentModule = Object.keys(groups).find(name => Object.hasOwn(groups[name], key));
+  clearPageSearch();
+  for (const anchor of rail.children) {
+    if (anchor.dataset.module === currentModule) anchor.setAttribute("aria-current", "location");
+    else anchor.removeAttribute("aria-current");
+  }
+  for (const anchor of nav.querySelectorAll("a")) {
     if (anchor.hash === "#" + key) anchor.setAttribute("aria-current", "page");
     else anchor.removeAttribute("aria-current");
   }

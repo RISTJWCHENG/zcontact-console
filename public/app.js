@@ -166,19 +166,21 @@ fold.setAttribute("aria-controls", sidebar.id);
 fold.append(railIcon("M3 4h18v16H3z M8 4v16 M16 9l-3 3 3 3"));
 function setSidebarCollapsed(collapsed) {
   document.body.classList.toggle("sidebar-collapsed", collapsed);
+  (collapsed ? rail : sidebar).append(fold);
   fold.setAttribute("aria-expanded", String(!collapsed));
   fold.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
   fold.setAttribute("aria-label", fold.title);
 }
-setSidebarCollapsed(localStorage.getItem("console-sidebar-collapsed") === "true");
 fold.onclick = () => {
   const collapsed = fold.getAttribute("aria-expanded") === "true";
   setSidebarCollapsed(collapsed);
+  fold.focus({ preventScroll: true });
   localStorage.setItem("console-sidebar-collapsed", String(collapsed));
 };
 const railViewport = element("div", undefined, "rail-viewport");
 railViewport.append(shortcuts);
-rail.append(railViewport, fold);
+rail.append(railViewport);
+setSidebarCollapsed(localStorage.getItem("console-sidebar-collapsed") === "true");
 function updateRailFades() {
   const remaining = shortcuts.scrollHeight - shortcuts.clientHeight - shortcuts.scrollTop;
   railViewport.classList.toggle("more-above", shortcuts.scrollTop > 1);
@@ -1734,7 +1736,7 @@ function render(message = "") {
   accountToggle.textContent = demoSignedIn ? "Log out" : "Log in";
   changePhoto.hidden = !demoSignedIn;
   nav.hidden = !demoSignedIn;
-  rail.hidden = pageFilter.hidden = !demoSignedIn;
+  fold.hidden = rail.hidden = pageFilter.hidden = !demoSignedIn;
   document.querySelector("#search").hidden = !demoSignedIn;
   if (!demoSignedIn) {
     clearPageSearch();

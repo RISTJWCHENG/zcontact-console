@@ -1551,7 +1551,18 @@ function setupHeaderSearch() {
   Object.assign(input, { type: "search", placeholder: "Search pages and demo records…" });
   input.setAttribute("aria-label", "Search pages and demo records");
   panel.setAttribute("role", "search");
-  panel.append(input);
+  const clear = element("button", "×", "search-clear");
+  clear.type = "button";
+  clear.setAttribute("aria-label", "Clear search");
+  clear.hidden = true;
+  input.addEventListener("input", () => { clear.hidden = !input.value; });
+  clear.addEventListener("mousedown", event => event.preventDefault());
+  clear.onclick = () => {
+    input.focus();
+    input.value = "";
+    clear.hidden = true;
+  };
+  panel.append(input, clear);
   panel.addEventListener("submit", event => {
     event.preventDefault();
     const term = input.value.trim();
@@ -1566,18 +1577,22 @@ function setupHeaderSearch() {
   trigger.setAttribute("aria-controls", panel.id);
   trigger.setAttribute("aria-expanded", "false");
   function close() {
-    panel.hidden = true;
     trigger.setAttribute("aria-expanded", "false");
+    panel.hidden = clear.hidden = true;
     input.value = "";
   }
   trigger.onclick = () => {
     if (!panel.hidden) return close();
     panel.hidden = false;
-    trigger.setAttribute("aria-expanded", "true");
     input.focus();
+    trigger.setAttribute("aria-expanded", "true");
   };
   host.addEventListener("keydown", event => {
-    if (event.key === "Escape") { close(); trigger.focus(); }
+    if (event.key === "Escape" && !event.isComposing && !panel.hidden) {
+      event.preventDefault();
+      close();
+      trigger.focus();
+    }
 
   });
   document.addEventListener("pointerdown", event => { if (!host.contains(event.target)) close(); });

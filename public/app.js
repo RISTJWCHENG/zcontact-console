@@ -126,7 +126,7 @@ const pageIcons = {
   incidents: "M12 3 2 20h20z M12 9v5 M12 16v1",
   audit: "M13 21H2V2h20v12 M5.5 6h13 M5.5 9h13 M5.5 12h13 M5.5 15h5 M19.5 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0z M18.5 19.5l3.5 3.5",
   settings: "M3 7h18 M3 17h18 M8 4v6 M16 14v6",
-  groups: "M11.1 6.5C10.8 10.1 9.1 11 7.2 11.3S3.5 13.3 3.5 17.1 M12 7v10.1 M12.9 6.5C13.2 10.1 14.9 11 16.8 11.3S20.5 13.3 20.5 17.1",
+  groups: "M11.35 6.6C11 10.5 9.2 11.1 7 11.7S3.5 14.1 3.5 18 M12 6.6V18 M12.65 6.6C13 10.5 14.8 11.1 17 11.7S20.5 14.1 20.5 18",
   communities: "M10.6 1.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V1.9q0-.6.6-.6z M18.3 5.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V6.3q0-.6.6-.6z M18.3 14.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V14.9q0-.6.6-.6z M10.6 18.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V19.3q0-.6.6-.6z M2.9 14.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V14.9q0-.6.6-.6z M2.9 5.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V6.3q0-.6.6-.6z",
   archives: "M3.3 1c-1.6 0-2.5.9-2.5 2.4v17.2c0 1.5.9 2.4 2.5 2.4-.8-.8-1-1.6-1-2.5v-17c0-.9.2-1.7 1-2.5z M6.2 1c-1.6 0-2.5.9-2.5 2.4v17.2c0 1.5.9 2.4 2.5 2.4-.8-.8-1-1.6-1-2.5v-17c0-.9.2-1.7 1-2.5z M8.7 1h6.4q.7 0 .7.7v4.7q0 1.5 1.5 1.5h5q.7 0 .7.7v12.2a2.2 2.2 0 0 1-2.2 2.2H8.7a2.2 2.2 0 0 1-2.2-2.2V3.2A2.2 2.2 0 0 1 8.7 1z M17.2 2.4q0-.9.7-.4l3.7 3.7q.5.8-.4.8h-3.4q-.6 0-.6-.6z",
   quotas: "M4 20V4 M4 20h17 M8 16v-4 M13 16V9 M18 16V6 M6 6h4",
@@ -137,7 +137,7 @@ const iconDots = {
   canisters: [[4.25, 9.25, .76], [4.25, 13.15, .76], [4.25, 17.05, .76], [7.7, 9.25, .76], [7.7, 13.15, .76], [7.7, 17.05, .76], [16.4, 9.25, .76], [16.4, 13.15, .76], [16.4, 17.05, .76], [19.8, 9.25, .76], [19.8, 13.15, .76], [19.8, 17.05, .76]],
   users: [[7.4, 7, 1.2], [7.4, 12, 1.2], [7.4, 17, 1.2]],
   communities: [[12, 12, 1.65]],
-  groups: [[12, 5, 2.35], [3.5, 18, 2.2], [12, 18, 2.2], [20.5, 18, 2.2]]
+  groups: [[12, 4.9, 2.75], [3.5, 18, 2.2], [12, 18, 2.2], [20.5, 18, 2.2]]
 };
 function railIcon(path, key) {
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1839,6 +1839,50 @@ function render(message = "") {
   else directory(key, new URLSearchParams(query));
 }
 
+function monitorConsoleConnection() {
+  const note = document.querySelector(".hosting-note");
+  const dot = element("span", undefined, "connection-dot");
+  dot.setAttribute("role", "img");
+  note.append(dot);
+  function indicate(state, label) {
+    dot.dataset.state = state;
+    dot.title = label;
+    dot.setAttribute("aria-label", label);
+  }
+  let pending;
+  async function check() {
+    pending?.abort();
+    pending = undefined;
+    if (!navigator.onLine) {
+      indicate("offline", "Device offline");
+      return;
+    }
+    if (document.hidden) return;
+    const request = new AbortController();
+    pending = request;
+    const timeout = setTimeout(() => request.abort(), 6000);
+    try {
+      const response = await fetch("./config.js", {
+        cache: "no-store", redirect: "error", signal: request.signal
+      });
+      if (!response.ok || !/javascript/i.test(response.headers.get("content-type") ?? "")) throw new Error();
+      if (pending === request) indicate("online", "Console reachable");
+    } catch {
+      if (pending === request) indicate("unreachable", "Console connection unavailable");
+    } finally {
+      clearTimeout(timeout);
+      if (pending === request) pending = undefined;
+    }
+  }
+  indicate("checking", "Checking console connection");
+  window.addEventListener("online", check);
+  window.addEventListener("offline", check);
+  document.addEventListener("visibilitychange", check);
+  setInterval(() => { if (!document.hidden) check(); }, 60000);
+  check();
+}
+
+monitorConsoleConnection();
 setupHeaderSearch();
 window.addEventListener("hashchange", () => render());
 render();

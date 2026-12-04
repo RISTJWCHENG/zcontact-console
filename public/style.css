@@ -609,10 +609,11 @@ body.monitor-view { background: #15191f; }
   .monitor-view .monitor-board .distribution-graphic { grid-template-columns: minmax(0,1fr); }
 }
 
+.rail-tooltip { position: fixed; z-index: 100; pointer-events: none; padding: 6px 10px; border: 1px solid #444a54; border-radius: 8px; background: #292e36; color: #eef1f7; box-shadow: 0 3px 12px #0004; font-size: 12px; line-height: 1.4; }
 #module-rail, .rail-fold { display: none; }
 #nav [hidden], #module-rail[hidden] { display: none; }
 @media (min-width: 960px) {
-  body { --rail-width: clamp(84px, 5.5vw, 96px); grid-template-columns: 218px minmax(0,1fr); }
+  body { --rail-width: 64px; grid-template-columns: 218px minmax(0,1fr); }
   body.sidebar-collapsed #module-rail:not([hidden]) { display: flex; flex-direction: column; align-items: stretch; position: sticky; top: 0; align-self: start; height: 100dvh; min-width: 0; overflow: hidden; gap: 5px; background: #17191e; padding: 8px 5px; border-right: 1px solid #363940; }
   .rail-viewport { position: relative; flex: 1; min-height: 0; }
   .rail-pages { height: 100%; overflow: hidden auto; scrollbar-width: none; }

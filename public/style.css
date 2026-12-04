@@ -610,9 +610,7 @@ body.monitor-view { background: #15191f; }
 }
 
 #module-rail, .rail-fold { display: none; }
-#page-filter { min-width: 0; width: 100%; background: #232933; color: #eef0f6; border-color: #3a424e; }
-#page-filter::placeholder { color: #a4afbf; }
-#nav [hidden], #module-rail[hidden], #page-filter[hidden] { display: none; }
+#nav [hidden], #module-rail[hidden] { display: none; }
 @media (min-width: 960px) {
   body { --rail-width: clamp(84px, 5.5vw, 96px); grid-template-columns: 218px minmax(0,1fr); }
   body.sidebar-collapsed #module-rail:not([hidden]) { display: flex; flex-direction: column; align-items: stretch; position: sticky; top: 0; align-self: start; height: 100dvh; min-width: 0; overflow: hidden; gap: 5px; background: #17191e; padding: 8px 5px; border-right: 1px solid #363940; }
@@ -634,6 +632,8 @@ body.monitor-view { background: #15191f; }
   body.sidebar-collapsed:has(#module-rail:not([hidden])) .sidebar { display: none; }
   #module-rail a { display: grid; place-items: center; gap: 4px; padding: 9px 1px; border-radius: 6px; color: #bdc3cf; font-size: 10px; text-decoration: none; }
   #module-rail a:is(:hover,[aria-current=page]) { background: #30343c; color: #fff; }
+  #module-rail a[href="#shards"] svg { transform: rotate(-90deg); }
+  #module-rail a[href="#metrics"] svg { fill: currentColor; fill-rule: evenodd; stroke: none; }
   #module-rail a span { min-width: 0; overflow-wrap: anywhere; max-width: 100%; text-align: center; line-height: 1.25; }
   #module-rail svg, .rail-fold svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
   .sidebar { grid-column: 1; background: #1c1f25; padding: 18px 12px; gap: 14px; }
@@ -651,4 +651,3 @@ body.monitor-view { background: #15191f; }
 .monitor-view .panel th { background: #292e35; color: #eef1f7; }
 .monitor-view #view tbody tr:hover { background: #30343b; }
 .monitor-view :is(.settings-grid,.directory-panel,.preset-preview) label { color: #c3cad4; }
-@media (max-width: 700px) { #page-filter { max-width: 230px; } }

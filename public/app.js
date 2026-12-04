@@ -114,29 +114,69 @@ for (const [section, pages] of Object.entries(groups)) {
 
 const rail = document.querySelector("#module-rail");
 const pageFilter = document.querySelector("#page-filter");
-const desktopNav = window.matchMedia("(min-width: 960px)");
-let currentModule = "Workspace";
-const moduleIcons = {
-  Workspace: "M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z",
-  Observability: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0z",
-  Directory: "M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5",
-  Operations: "M4 5h16v6H4z M4 14h16v6H4z M7 8h2 M7 17h2",
-  "Moderation & Access": "M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z M8 12l3 3 5-6"
+const pageIcons = {
+  resources: "M3 9h8v11H3z M14 3h7v7h-7z M14 13h7v7h-7z",
+  tracing: "M4 3h5v5H4z M15 16h5v5h-5z M6.5 8v3a3 3 0 0 0 3 3h5a3 3 0 0 1 3 2",
+  logging: "M5 3h9l5 5v13H5z M14 3v6h5 M8 12l3 2-3 2 M13 17h3",
+  metrics: "M3 18a9 9 0 1 1 18 0 M12 15l4-6 M5 18h14",
+  overview: "M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z",
+  users: "M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5",
+  channels: "M8 3 6 21 M17 3l-2 18 M3 9h18 M2 15h18",
+  canisters: "M4 5h16v6H4z M4 14h16v6H4z M7 8h2 M7 17h2",
+  shards: "M12 2l8 5-8 5-8-5z M4 12l8 5 8-5 M4 17l8 5 8-5",
+  incidents: "M12 3 2 20h20z M12 9v5 M12 16v1",
+  audit: "M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
+  settings: "M3 7h18 M3 17h18 M8 4v6 M16 14v6",
+  groups: "M3 19v-2a5 5 0 0 1 10 0v2 M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M16 5a3 3 0 0 1 0 6 M16 13a5 5 0 0 1 5 5",
+  communities: "M12 2l9 5-9 5-9-5z M3 11v6l7 4v-7z M21 11v6l-7 4v-7z",
+  archives: "M3 4h18v5H3z M5 9v11h14V9 M10 13h4",
+  quotas: "M4 20V4 M4 20h17 M8 16v-4 M13 16V9 M18 16V6 M6 6h4",
+  bans: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M6 6l12 12",
+  security: "M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z M8 12l3 3 5-6",
 };
-rail.setAttribute("aria-label", "Console modules");
-for (const [label, pages] of Object.entries(groups)) {
-  const item = link(Object.keys(pages)[0], "");
-  item.dataset.module = label;
-  const path = moduleIcons[label];
-  const icon = document.createElementNS("http://www.w3.org/2000/svg","svg");
-  icon.setAttribute("viewBox","0 0 24 24");
-  icon.setAttribute("aria-hidden","true");
-  const glyph = document.createElementNS(icon.namespaceURI,"path");
-  glyph.setAttribute("d",path);
+function railIcon(path) {
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  const glyph = document.createElementNS(icon.namespaceURI, "path");
+  glyph.setAttribute("d", path);
   icon.append(glyph);
-  item.append(icon, element("span",label));
-  rail.append(item);
+  return icon;
 }
+const shortcuts = element("div", undefined, "rail-pages");
+const shortLabels = { settings: "Presets", incidents: "Alerts", bans: "Bans", security: "Roles", audit: "Audit" };
+for (const [section, pages] of Object.entries(groups)) {
+  const group = element("div", undefined, "rail-group");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", section);
+  for (const [key, name] of Object.entries(pages)) {
+    const item = link(key, "");
+    item.title = name;
+    item.setAttribute("aria-label", name);
+    item.append(railIcon(pageIcons[key]), element("span", shortLabels[key] ?? name));
+    group.append(item);
+  }
+  shortcuts.append(group);
+}
+const sidebar = document.querySelector(".sidebar");
+sidebar.id = "page-sidebar";
+const fold = element("button", undefined, "rail-fold");
+fold.type = "button";
+fold.setAttribute("aria-controls", sidebar.id);
+fold.append(railIcon("M3 4h18v16H3z M8 4v16 M16 9l-3 3 3 3"));
+function setSidebarCollapsed(collapsed) {
+  document.body.classList.toggle("sidebar-collapsed", collapsed);
+  fold.setAttribute("aria-expanded", String(!collapsed));
+  fold.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+  fold.setAttribute("aria-label", fold.title);
+}
+setSidebarCollapsed(localStorage.getItem("console-sidebar-collapsed") === "true");
+fold.onclick = () => {
+  const collapsed = fold.getAttribute("aria-expanded") === "true";
+  setSidebarCollapsed(collapsed);
+  localStorage.setItem("console-sidebar-collapsed", String(collapsed));
+};
+rail.append(shortcuts, fold);
 const noPages = element("p", "No matching pages.");
 noPages.setAttribute("role", "status");
 nav.after(noPages);
@@ -145,8 +185,7 @@ function filterNavigation() {
   let any = false;
   for (const section of nav.children) {
     for (const item of section.querySelectorAll("a")) item.hidden = !item.textContent.toLowerCase().includes(term);
-    section.hidden = term ? !section.querySelector("a:not([hidden])")
-      : desktopNav.matches && section.dataset.module !== currentModule;
+    section.hidden = !section.querySelector("a:not([hidden])");
     if (!section.hidden) any = true;
   }
   noPages.hidden = nav.hidden || any;
@@ -156,7 +195,6 @@ function clearPageSearch() {
   filterNavigation();
 }
 pageFilter.oninput = filterNavigation;
-desktopNav.addEventListener("change", filterNavigation);
 for (const navigation of [nav, rail]) {
   navigation.addEventListener("click", event => {
     if (event.target.closest("a") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) clearPageSearch();
@@ -1709,13 +1747,8 @@ function render(message = "") {
     overview: "Monitor your social platform, infrastructure, and administrative activity.",
     settings: "Manage the default appearance, navigation, and privacy preferences for zcontact."
   }[key] ?? state.tables[key].description;
-  currentModule = Object.keys(groups).find(name => Object.hasOwn(groups[name], key));
   clearPageSearch();
-  for (const anchor of rail.children) {
-    if (anchor.dataset.module === currentModule) anchor.setAttribute("aria-current", "location");
-    else anchor.removeAttribute("aria-current");
-  }
-  for (const anchor of nav.querySelectorAll("a")) {
+  for (const anchor of document.querySelectorAll("#nav a, #module-rail a")) {
     if (anchor.hash === "#" + key) anchor.setAttribute("aria-current", "page");
     else anchor.removeAttribute("aria-current");
   }

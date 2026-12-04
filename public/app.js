@@ -119,27 +119,41 @@ const pageIcons = {
   logging: "M5 3h9l5 5v13H5z M14 3v6h5 M8 12l3 2-3 2 M13 17h3",
   metrics: "M3.5 1h17.0q2.5 0 2.5 2.5v17.0q0 2.5 -2.5 2.5h-17.0q-2.5 0 -2.5 -2.5v-17.0q0 -2.5 2.5 -2.5z M5.6 13h0.8999999999999999q0.8 0 0.8 0.8v4.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-4.4q0 -0.8 0.8 -0.8z M9.600000000000001 7.5h0.8999999999999999q0.8 0 0.8 0.8v9.9q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-9.9q0 -0.8 0.8 -0.8z M13.600000000000001 5h0.8999999999999999q0.8 0 0.8 0.8v12.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-12.4q0 -0.8 0.8 -0.8z M17.6 10h0.8999999999999999q0.8 0 0.8 0.8v7.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-7.4q0 -0.8 0.8 -0.8z",
   overview: "M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z",
-  users: "M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5",
+  users: "M4.6 2.2h14.8q2.2 0 2.2 2.2v15.2q0 2.2-2.2 2.2H4.6q-2.2 0-2.2-2.2V4.4q0-2.2 2.2-2.2z M11.4 7h6.5 M11.4 12h6.5 M11.4 17h6.5",
   channels: "M8 3 6 21 M17 3l-2 18 M3 9h18 M2 15h18",
   canisters: "M2.5 4.5a4 2 0 1 0 8 0a4 2 0 1 0 -8 0z M2.5 4.5v15a4 2 0 0 0 8 0v-15 M5.1 9h.05 M5.1 12.5h.05 M5.1 16h.05 M7.9 9h.05 M7.9 12.5h.05 M7.9 16h.05 M13.5 4.5a4 2 0 1 0 8 0a4 2 0 1 0 -8 0z M13.5 4.5v15a4 2 0 0 0 8 0v-15 M16.1 9h.05 M16.1 12.5h.05 M16.1 16h.05 M18.9 9h.05 M18.9 12.5h.05 M18.9 16h.05",
   shards: "M12 2l8 5-8 5-8-5z M4 12l8 5 8-5 M4 17l8 5 8-5",
   incidents: "M12 3 2 20h20z M12 9v5 M12 16v1",
   audit: "M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
   settings: "M3 7h18 M3 17h18 M8 4v6 M16 14v6",
-  groups: "M10.4 7.3 5.2 15.6 M12 7.8v7.4 M13.6 7.3l5.2 8.3 M9.2 5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z M1.6 18a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z M9.6 18a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z M17.6 18a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z",
-  communities: "M9.9 3.7a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M17.09 7.85a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M17.09 16.15a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M9.9 20.3a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M2.71 16.15a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M2.71 7.85a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z",
-  archives: "M3.5 2h12l5 5v15h-17z M15.5 2v5h5 M9 2v2h2V2 M7 4h2v2H7z M9 6h2v2H9z M7 8h2v2H7z M9 10h2v2H9z M7.5 12h4v2.5a2 2 0 0 1-4 0z",
+  groups: "M11 6.4C10 13.4 4 9.5 3.5 17 M12 7v10 M13 6.4c1 7 7 3.1 7.5 10.6",
+  communities: "M10.6 1.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V1.9q0-.6.6-.6z M18.3 5.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V6.3q0-.6.6-.6z M18.3 14.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V14.9q0-.6.6-.6z M10.6 18.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V19.3q0-.6.6-.6z M2.9 14.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V14.9q0-.6.6-.6z M2.9 5.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V6.3q0-.6.6-.6z",
+  archives: "M3.3 1c-1.6 0-2.5.9-2.5 2.4v17.2c0 1.5.9 2.4 2.5 2.4-.8-.8-1-1.6-1-2.5v-17c0-.9.2-1.7 1-2.5z M6.2 1c-1.6 0-2.5.9-2.5 2.4v17.2c0 1.5.9 2.4 2.5 2.4-.8-.8-1-1.6-1-2.5v-17c0-.9.2-1.7 1-2.5z M8.7 1h6.4q.7 0 .7.7v4.7q0 1.5 1.5 1.5h5q.7 0 .7.7v12.2a2.2 2.2 0 0 1-2.2 2.2H8.7a2.2 2.2 0 0 1-2.2-2.2V3.2A2.2 2.2 0 0 1 8.7 1z M17.2 2.4q0-.9.7-.4l3.7 3.7q.5.8-.4.8h-3.4q-.6 0-.6-.6z",
   quotas: "M4 20V4 M4 20h17 M8 16v-4 M13 16V9 M18 16V6 M6 6h4",
   bans: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M6 6l12 12",
   security: "M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z M8 12l3 3 5-6",
 };
-function railIcon(path) {
+const iconDots = {
+  users: [[7.4, 7, 1.2], [7.4, 12, 1.2], [7.4, 17, 1.2]],
+  communities: [[12, 12, 1.65]],
+  groups: [[12, 5, 2.9], [3.5, 18.5, 2.6], [12, 18.5, 2.6], [20.5, 18.5, 2.6]]
+};
+function railIcon(path, key) {
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   icon.setAttribute("viewBox", "0 0 24 24");
   icon.setAttribute("aria-hidden", "true");
   const glyph = document.createElementNS(icon.namespaceURI, "path");
   glyph.setAttribute("d", path);
+  if (key === "archives") {
+    glyph.setAttribute("fill", "currentColor");
+    glyph.setAttribute("stroke", "none");
+  }
   icon.append(glyph);
+  for (const [cx, cy, r] of iconDots[key] ?? []) {
+    const dot = document.createElementNS(icon.namespaceURI, "circle");
+    for (const [name, value] of Object.entries({cx, cy, r, fill: "currentColor", stroke: "none"})) dot.setAttribute(name, value);
+    icon.append(dot);
+  }
   return icon;
 }
 const shortcuts = element("div", undefined, "rail-pages");
@@ -175,7 +189,7 @@ for (const [section, pages] of Object.entries(groups)) {
   for (const [key, name] of Object.entries(pages)) {
     const item = link(key, "");
     item.setAttribute("aria-label", name);
-    item.append(railIcon(pageIcons[key]));
+    item.append(railIcon(pageIcons[key], key));
     attachRailTip(item);
     group.append(item);
   }

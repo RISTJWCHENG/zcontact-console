@@ -126,7 +126,7 @@ const pageIcons = {
   incidents: "M12 3 2 20h20z M12 9v5 M12 16v1",
   audit: "M13 21H2V2h20v12 M5.5 6h13 M5.5 9h13 M5.5 12h13 M5.5 15h5 M19.5 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0z M18.5 19.5l3.5 3.5",
   settings: "M3 7h18 M3 17h18 M8 4v6 M16 14v6",
-  groups: "M11 6C9.8 12.5 3.5 9.2 3.5 17.8 M12 6v11.8 M13 6c1.2 6.5 7.5 3.2 7.5 11.8",
+  groups: "M11.1 6.5C10.8 10.1 9.1 11 7.2 11.3S3.5 13.3 3.5 17.1 M12 7v10.1 M12.9 6.5C13.2 10.1 14.9 11 16.8 11.3S20.5 13.3 20.5 17.1",
   communities: "M10.6 1.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V1.9q0-.6.6-.6z M18.3 5.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V6.3q0-.6.6-.6z M18.3 14.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V14.9q0-.6.6-.6z M10.6 18.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V19.3q0-.6.6-.6z M2.9 14.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V14.9q0-.6.6-.6z M2.9 5.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V6.3q0-.6.6-.6z",
   archives: "M3.3 1c-1.6 0-2.5.9-2.5 2.4v17.2c0 1.5.9 2.4 2.5 2.4-.8-.8-1-1.6-1-2.5v-17c0-.9.2-1.7 1-2.5z M6.2 1c-1.6 0-2.5.9-2.5 2.4v17.2c0 1.5.9 2.4 2.5 2.4-.8-.8-1-1.6-1-2.5v-17c0-.9.2-1.7 1-2.5z M8.7 1h6.4q.7 0 .7.7v4.7q0 1.5 1.5 1.5h5q.7 0 .7.7v12.2a2.2 2.2 0 0 1-2.2 2.2H8.7a2.2 2.2 0 0 1-2.2-2.2V3.2A2.2 2.2 0 0 1 8.7 1z M17.2 2.4q0-.9.7-.4l3.7 3.7q.5.8-.4.8h-3.4q-.6 0-.6-.6z",
   quotas: "M4 20V4 M4 20h17 M8 16v-4 M13 16V9 M18 16V6 M6 6h4",
@@ -1546,40 +1546,20 @@ function directory(key, params) {
 function setupHeaderSearch() {
   const trigger = document.querySelector("#search");
   const host = trigger.parentElement;
-  const panel = element("div", undefined, "global-search");
+  const panel = element("form", undefined, "global-search");
   const input = element("input");
   Object.assign(input, { type: "search", placeholder: "Search pages and demo records…" });
   input.setAttribute("aria-label", "Search pages and demo records");
-  const results = element("div", undefined, "search-results");
-  function update() {
-    const term = input.value.trim().toLowerCase();
-    results.replaceChildren();
-    for (const [key, name] of Object.entries(labels)) {
-      const matchesPage = !term || name.toLowerCase().includes(term);
-      const dataset = state.tables[key];
-      const section = element("section", undefined, "result-group");
-      const matches = term && dataset
-        ? dataset.rows.filter(row => row.some(value => String(value).toLowerCase().includes(term)))
-        : [];
-      if (matchesPage || matches.length) section.append(matches.length ? filteredLink(key, name, term) : link(key));
-      for (const row of matches.slice(0, 3)) {
-        const entry = element("button", String(row[0]), "text-button");
-        entry.addEventListener("click", () => {
-          close();
-          recordDetails(key, row);
-        });
-        section.append(entry);
-      }
-      if (matches.length > 3) section.append(filteredLink(key, "View all " + format(matches.length) + " matches", term));
-      if (section.childElementCount) results.append(section);
-    }
-    if (!results.childElementCount) results.append(element("p", "No matches."));
-  }
-  results.addEventListener("click", event => {
-    if (event.target.closest("a")) close();
+  panel.setAttribute("role", "search");
+  panel.append(input);
+  panel.addEventListener("submit", event => {
+    event.preventDefault();
+    const term = input.value.trim();
+    if (!term) return;
+    location.hash = "search?" + new URLSearchParams({ q: term });
+    close();
+    trigger.focus();
   });
-  input.addEventListener("input", update);
-  panel.append(input, results);
   host.append(panel);
   panel.id = "header-search-panel";
   panel.hidden = true;
@@ -1594,19 +1574,45 @@ function setupHeaderSearch() {
     if (!panel.hidden) return close();
     panel.hidden = false;
     trigger.setAttribute("aria-expanded", "true");
-    update();
     input.focus();
   };
   host.addEventListener("keydown", event => {
     if (event.key === "Escape") { close(); trigger.focus(); }
-    if (event.key === "ArrowDown" && event.target === input) {
-      event.preventDefault();
-      results.querySelector("a, button")?.focus();
-    }
+
   });
   document.addEventListener("pointerdown", event => { if (!host.contains(event.target)) close(); });
   host.addEventListener("focusout", event => { if (!host.contains(event.relatedTarget)) close(); });
   window.addEventListener("hashchange", close);
+}
+
+function searchResults(term) {
+  const results = element("div", undefined, "panel search-results");
+  if (!term) {
+    results.append(element("p", "Enter a search term in the header."));
+    view.append(results);
+    return;
+  }
+  term = term.toLowerCase();
+  for (const [key, name] of Object.entries(labels)) {
+    const matchesPage = name.toLowerCase().includes(term);
+    const dataset = state.tables[key];
+    const section = element("section", undefined, "result-group");
+    const matches = term && dataset
+      ? dataset.rows.filter(row => row.some(value => String(value).toLowerCase().includes(term)))
+      : [];
+    if (matchesPage || matches.length) section.append(matches.length ? filteredLink(key, name, term) : link(key));
+    for (const row of matches.slice(0, 3)) {
+      const entry = element("button", String(row[0]), "text-button");
+      entry.addEventListener("click", () => {
+        recordDetails(key, row);
+      });
+      section.append(entry);
+    }
+    if (matches.length > 3) section.append(filteredLink(key, "View all " + format(matches.length) + " matches", term));
+    if (section.childElementCount) results.append(section);
+  }
+  if (!results.childElementCount) results.append(element("p", "No matches."));
+  view.append(results);
 }
 
 function settings() {
@@ -1795,12 +1801,15 @@ function render(message = "") {
     return;
   }
   const [route, query] = location.hash.slice(1).split("?", 2);
-  const key = Object.hasOwn(labels, route) ? route : "overview";
+  const key = route === "search" || Object.hasOwn(labels, route) ? route : "overview";
+  const pageTitle = key === "search" ? "Search results" : labels[key];
+  const searchTerm = new URLSearchParams(query).get("q")?.trim() ?? "";
   monitorToggle.hidden = false;
   displayMonitor(monitorPreferred);
-  document.querySelector("#breadcrumb").textContent = "Console / " + labels[key];
-  document.querySelector("#title").textContent = labels[key];
+  document.querySelector("#breadcrumb").textContent = "Console / " + pageTitle;
+  document.querySelector("#title").textContent = pageTitle;
   document.querySelector("#subtitle").textContent = {
+    search: searchTerm,
     resources: "Browse simulated infrastructure inventory and inspect individual resources.",
     metrics: "Explore simulated service health, message volume and delivery latency.",
     overview: "Monitor your social platform, infrastructure, and administrative activity.",
@@ -1812,7 +1821,8 @@ function render(message = "") {
   }
   notice.textContent = message;
   view.replaceChildren();
-  if (key === "overview") overview();
+  if (key === "search") searchResults(searchTerm);
+  else if (key === "overview") overview();
   else if (key === "resources") {
     const cards = element("div", undefined, "metrics");
     for (const resource of ["canisters", "shards", "archives", "quotas"]) {

@@ -675,30 +675,33 @@ body.monitor-view { background: #15191f; }
 }
 #module-rail .rail-pages a:is(:hover,[aria-current=page]) { background-clip: padding-box; }
 #module-rail .rail-pages a:hover, .nav-group a:hover { background-color: #2a3039; color: #eff2f8; }
-:where(.rail-pages, .nav-group) a[href="#settings"] { --page-tint: #625879; }
-:where(.rail-pages, .nav-group) a[href="#resources"] { --page-tint: #476c65; }
-:where(.rail-pages, .nav-group) a[href="#tracing"] { --page-tint: #545f82; }
-:where(.rail-pages, .nav-group) a[href="#logging"] { --page-tint: #626d52; }
-:where(.rail-pages, .nav-group) a[href="#metrics"] { --page-tint: #4d6c80; }
-:where(.rail-pages, .nav-group) a[href="#users"] { --page-tint: #526b89; }
-:where(.rail-pages, .nav-group) a[href="#groups"] { --page-tint: #725c80; }
-:where(.rail-pages, .nav-group) a[href="#communities"] { --page-tint: #4f7160; }
-:where(.rail-pages, .nav-group) a[href="#channels"] { --page-tint: #486e77; }
-:where(.rail-pages, .nav-group) a[href="#incidents"] { --page-tint: #805d63; }
-:where(.rail-pages, .nav-group) a[href="#canisters"] { --page-tint: #516a73; }
-:where(.rail-pages, .nav-group) a[href="#shards"] { --page-tint: #616183; }
-:where(.rail-pages, .nav-group) a[href="#archives"] { --page-tint: #76644f; }
-:where(.rail-pages, .nav-group) a[href="#quotas"] { --page-tint: #766d50; }
-:where(.rail-pages, .nav-group) a[href="#bans"] { --page-tint: #795b72; }
-:where(.rail-pages, .nav-group) a[href="#security"] { --page-tint: #5f7060; }
-:where(.rail-pages, .nav-group) a[href="#audit"] { --page-tint: #6f626e; }
+:where(.rail-pages, .nav-group) a[href="#settings"] { --page-tint: #695780; }
+:where(.rail-pages, .nav-group) a[href="#resources"] { --page-tint: #367467; }
+:where(.rail-pages, .nav-group) a[href="#tracing"] { --page-tint: #57548a; }
+:where(.rail-pages, .nav-group) a[href="#logging"] { --page-tint: #626d38; }
+:where(.rail-pages, .nav-group) a[href="#metrics"] { --page-tint: #39728c; }
+:where(.rail-pages, .nav-group) a[href="#users"] { --page-tint: #49669b; }
+:where(.rail-pages, .nav-group) a[href="#groups"] { --page-tint: #805a87; }
+:where(.rail-pages, .nav-group) a[href="#communities"] { --page-tint: #4f7547; }
+:where(.rail-pages, .nav-group) a[href="#channels"] { --page-tint: #347579; }
+:where(.rail-pages, .nav-group) a[href="#incidents"] { --page-tint: #95545a; }
+:where(.rail-pages, .nav-group) a[href="#canisters"] { --page-tint: #4a5967; }
+:where(.rail-pages, .nav-group) a[href="#shards"] { --page-tint: #67529a; }
+:where(.rail-pages, .nav-group) a[href="#archives"] { --page-tint: #896140; }
+:where(.rail-pages, .nav-group) a[href="#quotas"] { --page-tint: #79692e; }
+:where(.rail-pages, .nav-group) a[href="#bans"] { --page-tint: #894d71; }
+:where(.rail-pages, .nav-group) a[href="#security"] { --page-tint: #405d4c; }
+:where(.rail-pages, .nav-group) a[href="#audit"] { --page-tint: #775d60; }
 #module-rail .rail-pages a[aria-current=page], .nav-group a[aria-current=page] { background-color: var(--page-tint, #536477); color: #fff; }
 .rail-pages a:focus-visible, .nav-group a:focus-visible { outline: 1px solid #bdc9db; outline-offset: -2px; }
 
-.connection-dot { flex: 0 0 6px; height: 6px; border-radius: 50%; background: #89929e; }
-.connection-dot[data-state=online] { background: #66d99a; animation: connection-pulse 2.6s ease-out infinite; }
+.connection-dot { flex: 0 0 7px; height: 7px; border-radius: 50%; background: #89929e; }
+.connection-dot[data-state=online] { background: #66d99a; animation: connection-pulse 2.4s ease-in-out infinite; }
 .connection-dot[data-state=unreachable] { background: #e3b46d; }
-@keyframes connection-pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 30% { box-shadow: 0 0 0 1px #66d99a48; } 80% { box-shadow: 0 0 0 4px #66d99a00; } }
+@keyframes connection-pulse {
+  0%, 100% { transform: scale(1); background-color: #57c88c; box-shadow: 0 0 0 1px #66d99a25; }
+  50% { transform: scale(1.12); background-color: #92f7b7; box-shadow: 0 0 0 3px #66d99a60, 0 0 7px 2px #66d99a4d; }
+}
 @media (prefers-reduced-motion: reduce) { .connection-dot[data-state=online] { animation: none; } }
 #module-rail a[href="#groups"] svg { stroke-width: 1.1; }
 

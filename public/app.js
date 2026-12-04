@@ -342,7 +342,7 @@ const activityMetrics = {
     ceiling: 10000, unit: "users"
   },
   latency: {
-    title: "Delivery latency", series: ["Median (p50)", "Slow deliveries (p95)"],
+    title: "Delivery latency", series: ["Median (p50)", "95th percentile (p95)"],
     values: [[120,310],[115,285],[130,350],[118,298],[110,264],[102,248],[98,232]],
     ceiling: 400, unit: "ms"
   }
@@ -611,8 +611,7 @@ function trafficChart() {
     lower.style.zIndex = first === lastDay ? "2" : "1";
     from.value = isoDays[first];
     to.value = isoDays[last];
-    to.min = from.value;
-    from.max = to.value;
+
     const label = shortDate.formatRange(activityDates[first], activityDates[last]);
     readout.textContent = label + " · " + (last-first+1) + (first === last ? " day" : " days");
     lower.setAttribute("aria-valuetext", isoDays[first]);
@@ -641,6 +640,7 @@ function trafficChart() {
   function applyRange(first, last, name, preset) {
     start = first;
     end = last;
+    selected = last;
     caption.textContent = name;
     trigger.setAttribute("aria-label", "Date range: " + name);
     for (const button of shortcuts.children) button.setAttribute("aria-pressed", String(button === preset));
@@ -798,7 +798,11 @@ function trafficChart() {
     days.replaceChildren();
     function inspect(index) {
       selected = index;
-      for (const [i,button] of Array.from(days.children).entries()) button.setAttribute("aria-pressed", String(start+i===index));
+      for (const [i, button] of Array.from(days.children).entries()) {
+        const active = start + i === index;
+        button.setAttribute("aria-pressed", String(active));
+        button.tabIndex = active ? 0 : -1;
+      }
       detail.textContent = names[index]+" · "+data.series.map((label,i) => label+": "+format(data.values[index][i])+" "+data.unit).join(" · ");
       if (stacked) {
         const [direct,community] = data.values[index];
@@ -808,13 +812,21 @@ function trafficChart() {
       }
     }
     for (let i=start;i<=end;i++) {
-      const showTick = n <= 7 || (i - start) % Math.ceil(n / 5) === 0;
+      const spacing = Math.ceil((n - 1) / 4);
+      const showTick = n <= 7 || i === end || ((i - start) % spacing === 0 && end - i >= spacing / 2);
       const label = n <= 7 ? weekday.format(activityDates[i]) : names[i];
-      const button = element("button", showTick ? label : "");
+      const button = element("button");
+      if (showTick) button.append(element("span", label));
       button.type = "button";
       button.setAttribute("aria-label", "Inspect "+names[i]);
       button.addEventListener("click", () => inspect(i));
       button.addEventListener("focus", () => inspect(i));
+      button.onkeydown = event => {
+        const targets = { ArrowLeft: Math.max(start, i-1), ArrowRight: Math.min(end, i+1), Home: start, End: end };
+        if (!Object.hasOwn(targets, event.key)) return;
+        event.preventDefault();
+        days.children[targets[event.key] - start].focus();
+      };
       days.append(button);
     }
     inspect(selected);

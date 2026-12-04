@@ -1,13 +1,13 @@
 import { datasets, incidentDetails, presets } from "./demo.js";
 
 const groups = {
-  Workspace: { overview: "Overview", settings: "App Presets" },
+  Workspace: { settings: "App Presets" },
   Observability: { resources: "Resources", tracing: "Tracing", logging: "Logging", metrics: "Metrics" },
   Directory: { users: "Users", groups: "Groups", communities: "Communities", channels: "Channels" },
   Operations: { incidents: "Operational Alerts", canisters: "Canisters", shards: "Shards", archives: "Archives", quotas: "Quotas" },
   "Moderation & Access": { bans: "Community Bans", security: "Roles & Permissions", audit: "Audit Log" }
 };
-const labels = Object.assign({}, ...Object.values(groups));
+const labels = Object.assign({ overview: "Overview" }, ...Object.values(groups));
 const state = { tables: structuredClone(datasets), settings: structuredClone(presets) };
 // Each simulated trace and its log entries describe the same delivery.
 const deliveries = [
@@ -116,17 +116,17 @@ const rail = document.querySelector("#module-rail");
 const pageIcons = {
   resources: "M12 2l4.5 2.5v5L12 12l-4.5-2.5v-5z M7.5 4.5l4.5 2.5 4.5-2.5 M12 7v5 M7.5 9.5l4.5 2.5v5L7.5 19.5l-4.5-2.5v-5z M3.0 12.0l4.5 2.5 4.5-2.5 M7.5 14.5v5 M16.5 9.5l4.5 2.5v5L16.5 19.5l-4.5-2.5v-5z M12.0 12.0l4.5 2.5 4.5-2.5 M16.5 14.5v5",
   tracing: "M4.6 6.8v2.5q0 2.7 2.8 2.7H10 M14 12h2.5q3 0 3 3v2 M3.2 2.4h2.8000000000000003q0.8 0 0.8 0.8v2.8000000000000003q0 0.8 -0.8 0.8h-2.8000000000000003q-0.8 0 -0.8 -0.8v-2.8000000000000003q0 -0.8 0.8 -0.8z M10.600000000000001 9.8h2.8000000000000003q0.8 0 0.8 0.8v2.8000000000000003q0 0.8 -0.8 0.8h-2.8000000000000003q-0.8 0 -0.8 -0.8v-2.8000000000000003q0 -0.8 0.8 -0.8z M18.1 17.1h2.8000000000000003q0.8 0 0.8 0.8v2.8000000000000003q0 0.8 -0.8 0.8h-2.8000000000000003q-0.8 0 -0.8 -0.8v-2.8000000000000003q0 -0.8 0.8 -0.8z",
-  logging: "M5 3h9l5 5v13H5z M14 3v6h5 M8 12l3 2-3 2 M13 17h3",
+  logging: "M3 2h13l6 6v14H3z M16 2v6h6 M7 11l4 3-4 3 M13 17h5",
   metrics: "M3.5 1h17.0q2.5 0 2.5 2.5v17.0q0 2.5 -2.5 2.5h-17.0q-2.5 0 -2.5 -2.5v-17.0q0 -2.5 2.5 -2.5z M5.6 13h0.8999999999999999q0.8 0 0.8 0.8v4.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-4.4q0 -0.8 0.8 -0.8z M9.600000000000001 7.5h0.8999999999999999q0.8 0 0.8 0.8v9.9q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-9.9q0 -0.8 0.8 -0.8z M13.600000000000001 5h0.8999999999999999q0.8 0 0.8 0.8v12.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-12.4q0 -0.8 0.8 -0.8z M17.6 10h0.8999999999999999q0.8 0 0.8 0.8v7.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-7.4q0 -0.8 0.8 -0.8z",
   overview: "M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z",
   users: "M4.6 2.2h14.8q2.2 0 2.2 2.2v15.2q0 2.2-2.2 2.2H4.6q-2.2 0-2.2-2.2V4.4q0-2.2 2.2-2.2z M11.4 7h6.5 M11.4 12h6.5 M11.4 17h6.5",
-  channels: "M8 3 6 21 M17 3l-2 18 M3 9h18 M2 15h18",
-  canisters: "M2.5 4.5a4 2 0 1 0 8 0a4 2 0 1 0 -8 0z M2.5 4.5v15a4 2 0 0 0 8 0v-15 M5.1 9h.05 M5.1 12.5h.05 M5.1 16h.05 M7.9 9h.05 M7.9 12.5h.05 M7.9 16h.05 M13.5 4.5a4 2 0 1 0 8 0a4 2 0 1 0 -8 0z M13.5 4.5v15a4 2 0 0 0 8 0v-15 M16.1 9h.05 M16.1 12.5h.05 M16.1 16h.05 M18.9 9h.05 M18.9 12.5h.05 M18.9 16h.05",
+  channels: "M5 2h17l-3 3H2z M5 7.5h17l-3 3H2z M5 13h17l-3 3H2z M5 18.5h17l-3 3H2z",
+  canisters: "M1.25 4.35a4.7 2.08 0 1 0 9.4 0a4.7 2.08 0 1 0-9.4 0z M1.25 4.35v16.1a4.7 2.08 0 0 0 9.4 0V4.35 M13.35 4.35a4.7 2.08 0 1 0 9.4 0a4.7 2.08 0 1 0-9.4 0z M13.35 4.35v16.1a4.7 2.08 0 0 0 9.4 0V4.35",
   shards: "M12 2l8 5-8 5-8-5z M4 12l8 5 8-5 M4 17l8 5 8-5",
   incidents: "M12 3 2 20h20z M12 9v5 M12 16v1",
-  audit: "M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
+  audit: "M13 21H2V2h20v12 M5.5 6h13 M5.5 9h13 M5.5 12h13 M5.5 15h5 M19.5 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0z M18.5 19.5l3.5 3.5",
   settings: "M3 7h18 M3 17h18 M8 4v6 M16 14v6",
-  groups: "M11 6.4C10 13.4 4 9.5 3.5 17 M12 7v10 M13 6.4c1 7 7 3.1 7.5 10.6",
+  groups: "M11 6C9.8 12.5 3.5 9.2 3.5 17.8 M12 6v11.8 M13 6c1.2 6.5 7.5 3.2 7.5 11.8",
   communities: "M10.6 1.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V1.9q0-.6.6-.6z M18.3 5.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V6.3q0-.6.6-.6z M18.3 14.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V14.9q0-.6.6-.6z M10.6 18.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V19.3q0-.6.6-.6z M2.9 14.3h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V14.9q0-.6.6-.6z M2.9 5.7h2.8q.6 0 .6.6v2.8q0 .6-.6.6h-2.8q-.6 0-.6-.6V6.3q0-.6.6-.6z",
   archives: "M3.3 1c-1.6 0-2.5.9-2.5 2.4v17.2c0 1.5.9 2.4 2.5 2.4-.8-.8-1-1.6-1-2.5v-17c0-.9.2-1.7 1-2.5z M6.2 1c-1.6 0-2.5.9-2.5 2.4v17.2c0 1.5.9 2.4 2.5 2.4-.8-.8-1-1.6-1-2.5v-17c0-.9.2-1.7 1-2.5z M8.7 1h6.4q.7 0 .7.7v4.7q0 1.5 1.5 1.5h5q.7 0 .7.7v12.2a2.2 2.2 0 0 1-2.2 2.2H8.7a2.2 2.2 0 0 1-2.2-2.2V3.2A2.2 2.2 0 0 1 8.7 1z M17.2 2.4q0-.9.7-.4l3.7 3.7q.5.8-.4.8h-3.4q-.6 0-.6-.6z",
   quotas: "M4 20V4 M4 20h17 M8 16v-4 M13 16V9 M18 16V6 M6 6h4",
@@ -134,9 +134,10 @@ const pageIcons = {
   security: "M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z M8 12l3 3 5-6",
 };
 const iconDots = {
+  canisters: [[4.25, 9.25, .76], [4.25, 13.15, .76], [4.25, 17.05, .76], [7.7, 9.25, .76], [7.7, 13.15, .76], [7.7, 17.05, .76], [16.4, 9.25, .76], [16.4, 13.15, .76], [16.4, 17.05, .76], [19.8, 9.25, .76], [19.8, 13.15, .76], [19.8, 17.05, .76]],
   users: [[7.4, 7, 1.2], [7.4, 12, 1.2], [7.4, 17, 1.2]],
   communities: [[12, 12, 1.65]],
-  groups: [[12, 5, 2.9], [3.5, 18.5, 2.6], [12, 18.5, 2.6], [20.5, 18.5, 2.6]]
+  groups: [[12, 5, 2.35], [3.5, 18, 2.2], [12, 18, 2.2], [20.5, 18, 2.2]]
 };
 function railIcon(path, key) {
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1542,7 +1543,9 @@ function directory(key, params) {
   if (key === "bans" || key === "quotas") view.append(managementForm(key));
 }
 
-function globalSearch() {
+function setupHeaderSearch() {
+  const trigger = document.querySelector("#search");
+  const host = trigger.parentElement;
   const panel = element("div", undefined, "global-search");
   const input = element("input");
   Object.assign(input, { type: "search", placeholder: "Search pages and demo records…" });
@@ -1562,8 +1565,8 @@ function globalSearch() {
       for (const row of matches.slice(0, 3)) {
         const entry = element("button", String(row[0]), "text-button");
         entry.addEventListener("click", () => {
-          dialog.addEventListener("close", () => recordDetails(key, row), { once: true });
-          dialog.close();
+          close();
+          recordDetails(key, row);
         });
         section.append(entry);
       }
@@ -1573,13 +1576,37 @@ function globalSearch() {
     if (!results.childElementCount) results.append(element("p", "No matches."));
   }
   results.addEventListener("click", event => {
-    if (event.target.closest("a")) dialog.close();
+    if (event.target.closest("a")) close();
   });
   input.addEventListener("input", update);
   panel.append(input, results);
-  update();
-  openDialog("Search Dashboard", panel);
-  input.focus();
+  host.append(panel);
+  panel.id = "header-search-panel";
+  panel.hidden = true;
+  trigger.setAttribute("aria-controls", panel.id);
+  trigger.setAttribute("aria-expanded", "false");
+  function close() {
+    panel.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+    input.value = "";
+  }
+  trigger.onclick = () => {
+    if (!panel.hidden) return close();
+    panel.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    update();
+    input.focus();
+  };
+  host.addEventListener("keydown", event => {
+    if (event.key === "Escape") { close(); trigger.focus(); }
+    if (event.key === "ArrowDown" && event.target === input) {
+      event.preventDefault();
+      results.querySelector("a, button")?.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => { if (!host.contains(event.target)) close(); });
+  host.addEventListener("focusout", event => { if (!host.contains(event.relatedTarget)) close(); });
+  window.addEventListener("hashchange", close);
 }
 
 function settings() {
@@ -1802,6 +1829,6 @@ function render(message = "") {
   else directory(key, new URLSearchParams(query));
 }
 
-document.querySelector("#search").addEventListener("click", globalSearch);
+setupHeaderSearch();
 window.addEventListener("hashchange", () => render());
 render();

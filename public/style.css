@@ -17,7 +17,8 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid #8277ef; outline-offset: 3px; }
 .sidebar { background: #111a2a; color: #dbe3f4; padding: 27px 16px 18px; display: flex; flex-direction: column; gap: 27px; position: sticky; top: 0; align-self: start; min-height: 100vh; }
 .brand { display: flex; align-items: center; gap: 12px; color: white; font-size: 23px; font-weight: 720; padding: 0 8px; line-height: 1.15; }
-.brand:hover { text-decoration: none; }
+.brand { -webkit-tap-highlight-color: transparent; }
+.brand:is(:hover,:active,:focus) { background: transparent; text-decoration: none; }
 .mark { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: #aca2ff; color: #151632; font-size: 26px; }
 .telescope { display: block; width: 30px; height: 30px; flex: none; color: inherit; }
 .brand small, .workspace small { display: block; color: #a7b3cd; font-size: 11px; font-weight: 500; margin-top: 4px; }
@@ -632,7 +633,7 @@ body.monitor-view { background: #15191f; }
   body.sidebar-collapsed:has(#module-rail:not([hidden])) { grid-template-columns: var(--rail-width) minmax(0,1fr); }
   body.sidebar-collapsed:has(#module-rail:not([hidden])) .sidebar { display: none; }
   #module-rail a { display: grid; place-items: center; gap: 4px; padding: 9px 1px; border-radius: 6px; color: #bdc3cf; font-size: 10px; text-decoration: none; }
-  #module-rail a:is(:hover,[aria-current=page]) { background: #30343c; color: #fff; }
+  #module-rail .brand { background: transparent; -webkit-tap-highlight-color: transparent; }
   #module-rail a[href="#shards"] svg { transform: rotate(-90deg); }
   #module-rail a[href="#metrics"] svg { fill: currentColor; fill-rule: evenodd; stroke: none; }
   #module-rail a span { min-width: 0; overflow-wrap: anywhere; max-width: 100%; text-align: center; line-height: 1.25; }
@@ -674,5 +675,22 @@ body.monitor-view { background: #15191f; }
 }
 #module-rail .rail-pages a:is(:hover,[aria-current=page]) { background-clip: padding-box; }
 #module-rail .rail-pages a:hover, .nav-group a:hover { background-color: #2a3039; color: #eff2f8; }
-#module-rail .rail-pages a[aria-current=page], .nav-group a[aria-current=page] { background-color: #394453; color: #fff; }
+:where(.rail-pages, .nav-group) a[href="#settings"] { --page-tint: #625879; }
+:where(.rail-pages, .nav-group) a[href="#resources"] { --page-tint: #476c65; }
+:where(.rail-pages, .nav-group) a[href="#tracing"] { --page-tint: #545f82; }
+:where(.rail-pages, .nav-group) a[href="#logging"] { --page-tint: #626d52; }
+:where(.rail-pages, .nav-group) a[href="#metrics"] { --page-tint: #4d6c80; }
+:where(.rail-pages, .nav-group) a[href="#users"] { --page-tint: #526b89; }
+:where(.rail-pages, .nav-group) a[href="#groups"] { --page-tint: #725c80; }
+:where(.rail-pages, .nav-group) a[href="#communities"] { --page-tint: #4f7160; }
+:where(.rail-pages, .nav-group) a[href="#channels"] { --page-tint: #486e77; }
+:where(.rail-pages, .nav-group) a[href="#incidents"] { --page-tint: #805d63; }
+:where(.rail-pages, .nav-group) a[href="#canisters"] { --page-tint: #516a73; }
+:where(.rail-pages, .nav-group) a[href="#shards"] { --page-tint: #616183; }
+:where(.rail-pages, .nav-group) a[href="#archives"] { --page-tint: #76644f; }
+:where(.rail-pages, .nav-group) a[href="#quotas"] { --page-tint: #766d50; }
+:where(.rail-pages, .nav-group) a[href="#bans"] { --page-tint: #795b72; }
+:where(.rail-pages, .nav-group) a[href="#security"] { --page-tint: #5f7060; }
+:where(.rail-pages, .nav-group) a[href="#audit"] { --page-tint: #6f626e; }
+#module-rail .rail-pages a[aria-current=page], .nav-group a[aria-current=page] { background-color: var(--page-tint, #536477); color: #fff; }
 .rail-pages a:focus-visible, .nav-group a:focus-visible { outline: 1px solid #bdc9db; outline-offset: -2px; }

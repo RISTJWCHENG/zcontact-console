@@ -701,3 +701,31 @@ body.monitor-view { background: #15191f; }
 @keyframes connection-pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 30% { box-shadow: 0 0 0 1px #66d99a48; } 80% { box-shadow: 0 0 0 4px #66d99a00; } }
 @media (prefers-reduced-motion: reduce) { .connection-dot[data-state=online] { animation: none; } }
 #module-rail a[href="#groups"] svg { stroke-width: 1.1; }
+
+/* The first sidebar row and the sticky header share a centerline. */
+@media (min-width: 701px) {
+  body { --console-header-height: 60px; }
+  .topbar { height: var(--console-header-height); padding-block: 0; }
+  .sidebar, body.sidebar-collapsed #module-rail:not([hidden]) { padding-top: 0; }
+  .sidebar > .brand, #module-rail > .brand {
+    height: var(--console-header-height);
+    flex: none;
+    padding-block: 0;
+    align-content: center;
+    align-items: center;
+  }
+}
+
+/* Replace layered global focus rings on field and disclosure surfaces. */
+:root { --active-field-border: #7864b8; }
+.monitor-view { --active-field-border: #a99ade; }
+:is(select, input[type="search"], summary):focus,
+details[open] > summary {
+  border: 1px solid var(--active-field-border) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+@media (forced-colors: active) {
+  :is(select, input[type="search"], summary):focus,
+  details[open] > summary { border-color: Highlight !important; }
+}

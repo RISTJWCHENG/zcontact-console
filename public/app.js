@@ -113,23 +113,22 @@ for (const [section, pages] of Object.entries(groups)) {
 }
 
 const rail = document.querySelector("#module-rail");
-const pageFilter = document.querySelector("#page-filter");
 const pageIcons = {
   resources: "M12 2l4.5 2.5v5L12 12l-4.5-2.5v-5z M7.5 4.5l4.5 2.5 4.5-2.5 M12 7v5 M7.5 9.5l4.5 2.5v5L7.5 19.5l-4.5-2.5v-5z M3.0 12.0l4.5 2.5 4.5-2.5 M7.5 14.5v5 M16.5 9.5l4.5 2.5v5L16.5 19.5l-4.5-2.5v-5z M12.0 12.0l4.5 2.5 4.5-2.5 M16.5 14.5v5",
-  tracing: "M4 3h5v5H4z M15 16h5v5h-5z M6.5 8v3a3 3 0 0 0 3 3h5a3 3 0 0 1 3 2",
+  tracing: "M4.6 6.8v2.5q0 2.7 2.8 2.7H10 M14 12h2.5q3 0 3 3v2 M3.2 2.4h2.8000000000000003q0.8 0 0.8 0.8v2.8000000000000003q0 0.8 -0.8 0.8h-2.8000000000000003q-0.8 0 -0.8 -0.8v-2.8000000000000003q0 -0.8 0.8 -0.8z M10.600000000000001 9.8h2.8000000000000003q0.8 0 0.8 0.8v2.8000000000000003q0 0.8 -0.8 0.8h-2.8000000000000003q-0.8 0 -0.8 -0.8v-2.8000000000000003q0 -0.8 0.8 -0.8z M18.1 17.1h2.8000000000000003q0.8 0 0.8 0.8v2.8000000000000003q0 0.8 -0.8 0.8h-2.8000000000000003q-0.8 0 -0.8 -0.8v-2.8000000000000003q0 -0.8 0.8 -0.8z",
   logging: "M5 3h9l5 5v13H5z M14 3v6h5 M8 12l3 2-3 2 M13 17h3",
-  metrics: "M4 19a9.5 9.5 0 1 1 16 0 M5 16l1.5-.5 M7 8.5l1 1 M12 6v1.5 M17 8.5l-4 5.5 M10.7 15a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0z",
+  metrics: "M3.5 1h17.0q2.5 0 2.5 2.5v17.0q0 2.5 -2.5 2.5h-17.0q-2.5 0 -2.5 -2.5v-17.0q0 -2.5 2.5 -2.5z M5.6 13h0.8999999999999999q0.8 0 0.8 0.8v4.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-4.4q0 -0.8 0.8 -0.8z M9.600000000000001 7.5h0.8999999999999999q0.8 0 0.8 0.8v9.9q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-9.9q0 -0.8 0.8 -0.8z M13.600000000000001 5h0.8999999999999999q0.8 0 0.8 0.8v12.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-12.4q0 -0.8 0.8 -0.8z M17.6 10h0.8999999999999999q0.8 0 0.8 0.8v7.4q0 0.8 -0.8 0.8h-0.8999999999999999q-0.8 0 -0.8 -0.8v-7.4q0 -0.8 0.8 -0.8z",
   overview: "M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z",
   users: "M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5",
   channels: "M8 3 6 21 M17 3l-2 18 M3 9h18 M2 15h18",
-  canisters: "M4 5h16v6H4z M4 14h16v6H4z M7 8h2 M7 17h2",
+  canisters: "M2.5 4.5a4 2 0 1 0 8 0a4 2 0 1 0 -8 0z M2.5 4.5v15a4 2 0 0 0 8 0v-15 M5.1 9h.05 M5.1 12.5h.05 M5.1 16h.05 M7.9 9h.05 M7.9 12.5h.05 M7.9 16h.05 M13.5 4.5a4 2 0 1 0 8 0a4 2 0 1 0 -8 0z M13.5 4.5v15a4 2 0 0 0 8 0v-15 M16.1 9h.05 M16.1 12.5h.05 M16.1 16h.05 M18.9 9h.05 M18.9 12.5h.05 M18.9 16h.05",
   shards: "M12 2l8 5-8 5-8-5z M4 12l8 5 8-5 M4 17l8 5 8-5",
   incidents: "M12 3 2 20h20z M12 9v5 M12 16v1",
   audit: "M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
   settings: "M3 7h18 M3 17h18 M8 4v6 M16 14v6",
-  groups: "M12 7v3 M12 10l-6.5 4v2 M12 10l6.5 4v2 M9.4 4.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M2.9 18.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M15.9 18.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z",
+  groups: "M10.4 7.3 5.2 15.6 M12 7.8v7.4 M13.6 7.3l5.2 8.3 M9.2 5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z M1.6 18a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z M9.6 18a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z M17.6 18a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z",
   communities: "M9.9 3.7a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M17.09 7.85a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M17.09 16.15a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M9.9 20.3a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M2.71 16.15a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M2.71 7.85a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z",
-  archives: "M3 4h18v5H3z M5 9v11h14V9 M10 13h4",
+  archives: "M3.5 2h12l5 5v15h-17z M15.5 2v5h5 M9 2v2h2V2 M7 4h2v2H7z M9 6h2v2H9z M7 8h2v2H7z M9 10h2v2H9z M7.5 12h4v2.5a2 2 0 0 1-4 0z",
   quotas: "M4 20V4 M4 20h17 M8 16v-4 M13 16V9 M18 16V6 M6 6h4",
   bans: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M6 6l12 12",
   security: "M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z M8 12l3 3 5-6",
@@ -196,30 +195,6 @@ const railSizer = new ResizeObserver(updateRailFades);
 railSizer.observe(shortcuts);
 for (const group of shortcuts.children) railSizer.observe(group);
 updateRailFades();
-const noPages = element("p", "No matching pages.");
-noPages.setAttribute("role", "status");
-nav.after(noPages);
-function filterNavigation() {
-  const term = pageFilter.value.trim().toLowerCase();
-  let any = false;
-  for (const section of nav.children) {
-    for (const item of section.querySelectorAll("a")) item.hidden = !item.textContent.toLowerCase().includes(term);
-    section.hidden = !section.querySelector("a:not([hidden])");
-    if (!section.hidden) any = true;
-  }
-  noPages.hidden = nav.hidden || any;
-}
-function clearPageSearch() {
-  pageFilter.value = "";
-  filterNavigation();
-}
-pageFilter.oninput = filterNavigation;
-for (const navigation of [nav, rail]) {
-  navigation.addEventListener("click", event => {
-    if (event.target.closest("a") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) clearPageSearch();
-  });
-}
-
 function audit(action, target, reason) {
   const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(new Date());
   state.tables.audit.rows.unshift([action, target, "demo-admin", reason, date]);
@@ -1741,10 +1716,9 @@ function render(message = "") {
   accountToggle.textContent = demoSignedIn ? "Log out" : "Log in";
   changePhoto.hidden = !demoSignedIn;
   nav.hidden = !demoSignedIn;
-  fold.hidden = rail.hidden = pageFilter.hidden = !demoSignedIn;
+  fold.hidden = rail.hidden = !demoSignedIn;
   document.querySelector("#search").hidden = !demoSignedIn;
   if (!demoSignedIn) {
-    clearPageSearch();
     monitorToggle.hidden = true;
     displayMonitor(false);
     document.querySelector("#title").textContent = "Signed out";
@@ -1766,7 +1740,6 @@ function render(message = "") {
     overview: "Monitor your social platform, infrastructure, and administrative activity.",
     settings: "Manage the default appearance, navigation, and privacy preferences for zcontact."
   }[key] ?? state.tables[key].description;
-  clearPageSearch();
   for (const anchor of document.querySelectorAll("#nav a, .rail-pages a")) {
     if (anchor.hash === "#" + key) anchor.setAttribute("aria-current", "page");
     else anchor.removeAttribute("aria-current");

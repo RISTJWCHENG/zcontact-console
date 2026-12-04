@@ -115,10 +115,10 @@ for (const [section, pages] of Object.entries(groups)) {
 const rail = document.querySelector("#module-rail");
 const pageFilter = document.querySelector("#page-filter");
 const pageIcons = {
-  resources: "M3 9h8v11H3z M14 3h7v7h-7z M14 13h7v7h-7z",
+  resources: "M12 2l4.5 2.5v5L12 12l-4.5-2.5v-5z M7.5 4.5l4.5 2.5 4.5-2.5 M12 7v5 M7.5 9.5l4.5 2.5v5L7.5 19.5l-4.5-2.5v-5z M3.0 12.0l4.5 2.5 4.5-2.5 M7.5 14.5v5 M16.5 9.5l4.5 2.5v5L16.5 19.5l-4.5-2.5v-5z M12.0 12.0l4.5 2.5 4.5-2.5 M16.5 14.5v5",
   tracing: "M4 3h5v5H4z M15 16h5v5h-5z M6.5 8v3a3 3 0 0 0 3 3h5a3 3 0 0 1 3 2",
   logging: "M5 3h9l5 5v13H5z M14 3v6h5 M8 12l3 2-3 2 M13 17h3",
-  metrics: "M3 18a9 9 0 1 1 18 0 M12 15l4-6 M5 18h14",
+  metrics: "M4 19a9.5 9.5 0 1 1 16 0 M5 16l1.5-.5 M7 8.5l1 1 M12 6v1.5 M17 8.5l-4 5.5 M10.7 15a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0z",
   overview: "M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z",
   users: "M8 3h12v18H8z M4 7h5 M4 12h5 M4 17h5 M12 9h4 M12 13h5",
   channels: "M8 3 6 21 M17 3l-2 18 M3 9h18 M2 15h18",
@@ -127,8 +127,8 @@ const pageIcons = {
   incidents: "M12 3 2 20h20z M12 9v5 M12 16v1",
   audit: "M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
   settings: "M3 7h18 M3 17h18 M8 4v6 M16 14v6",
-  groups: "M3 19v-2a5 5 0 0 1 10 0v2 M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M16 5a3 3 0 0 1 0 6 M16 13a5 5 0 0 1 5 5",
-  communities: "M12 2l9 5-9 5-9-5z M3 11v6l7 4v-7z M21 11v6l-7 4v-7z",
+  groups: "M12 7v3 M12 10l-6.5 4v2 M12 10l6.5 4v2 M9.4 4.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M2.9 18.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z M15.9 18.5a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z",
+  communities: "M9.9 3.7a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M17.09 7.85a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M17.09 16.15a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M9.9 20.3a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M2.71 16.15a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M2.71 7.85a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z",
   archives: "M3 4h18v5H3z M5 9v11h14V9 M10 13h4",
   quotas: "M4 20V4 M4 20h17 M8 16v-4 M13 16V9 M18 16V6 M6 6h4",
   bans: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M6 6l12 12",
@@ -179,7 +179,12 @@ fold.onclick = () => {
 };
 const railViewport = element("div", undefined, "rail-viewport");
 railViewport.append(shortcuts);
-rail.append(railViewport);
+const railBrand = link("overview", "");
+railBrand.className = "brand";
+railBrand.setAttribute("aria-label", "zcontact Console overview");
+railBrand.title = "zcontact Console";
+railBrand.append(sidebar.querySelector(".brand .mark").cloneNode(true));
+rail.append(railBrand, railViewport);
 setSidebarCollapsed(localStorage.getItem("console-sidebar-collapsed") === "true");
 function updateRailFades() {
   const remaining = shortcuts.scrollHeight - shortcuts.clientHeight - shortcuts.scrollTop;
@@ -1762,7 +1767,7 @@ function render(message = "") {
     settings: "Manage the default appearance, navigation, and privacy preferences for zcontact."
   }[key] ?? state.tables[key].description;
   clearPageSearch();
-  for (const anchor of document.querySelectorAll("#nav a, #module-rail a")) {
+  for (const anchor of document.querySelectorAll("#nav a, .rail-pages a")) {
     if (anchor.hash === "#" + key) anchor.setAttribute("aria-current", "page");
     else anchor.removeAttribute("aria-current");
   }

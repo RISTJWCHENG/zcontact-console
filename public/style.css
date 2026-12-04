@@ -659,9 +659,9 @@ body.monitor-view { background: #15191f; }
 .topbar .profile-menu { grid-column: 2; margin-inline-end: 0; }
 .header-search { position: relative; display: flex; align-items: center; min-width: 0; }
 .header-search #search { display: grid; place-items: center; flex: none; width: 32px; padding: 0; background: transparent; border: 0; color: inherit; }
-.header-search #search[hidden], .header-search .global-search[hidden] { display: none; }
-.header-search .global-search { display: block; min-width: 0; margin: 0; border: 0; padding: 0; }
-.header-search input { width: min(230px,24vw); min-width: 0; border: 1px solid var(--control-edge); border-radius: 999px; height: 28px; min-height: 0; padding: 2px 11px; font-size: 13px; background: var(--page-background); color: inherit; }
+.header-search #search[aria-expanded=true], .header-search .search-clear[hidden], .header-search #search[hidden], .header-search .global-search[hidden] { display: none; }
+.header-search .global-search { position: relative; display: block; min-width: 0; margin: 0; border: 0; padding: 0; }
+.header-search input { width: min(230px,24vw); min-width: 0; border: 1px solid var(--control-edge); border-radius: 999px; height: 28px; min-height: 0; padding: 2px 29px 2px 11px; font-size: 13px; background: var(--page-background); color: inherit; }
 .monitor-view .search-results :is(a,button):hover { background: #39414e; color: white; }
 @media (max-width: 600px) {
   .breadcrumb-group:has(#search[aria-expanded=true]) #breadcrumb { display: none; }
@@ -729,3 +729,13 @@ details[open] > summary {
   :is(select, input[type="search"], summary):focus,
   details[open] > summary { border-color: Highlight !important; }
 }
+
+.header-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+#header-search-panel button.search-clear:not([hidden]) {
+  position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 23px; height: 23px; min-height: 0;
+  padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit;
+  font: inherit; font-size: 17px; line-height: 1; cursor: pointer;
+}
+#header-search-panel button.search-clear:not([hidden]):hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+#header-search-panel button.search-clear:focus-visible { outline: 1px solid var(--active-field-border); outline-offset: -2px; }

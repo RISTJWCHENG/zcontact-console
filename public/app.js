@@ -143,16 +143,40 @@ function railIcon(path) {
   return icon;
 }
 const shortcuts = element("div", undefined, "rail-pages");
-const shortLabels = { settings: "Presets", incidents: "Alerts", bans: "Bans", security: "Roles", audit: "Audit" };
+const railTip = element("div", undefined, "rail-tooltip");
+railTip.hidden = true;
+railTip.setAttribute("aria-hidden", "true");
+document.body.append(railTip);
+function hideRailTip() {
+  railTip.hidden = true;
+}
+function attachRailTip(control) {
+  function show() {
+    if (!control.getClientRects().length) return;
+    railTip.textContent = control.getAttribute("aria-label");
+    railTip.hidden = false;
+    const rect = control.getBoundingClientRect();
+    railTip.style.left = rect.right + 10 + "px";
+    const top = rect.top + (rect.height - railTip.offsetHeight) / 2;
+    railTip.style.top = Math.max(4, Math.min(top, innerHeight - railTip.offsetHeight - 4)) + "px";
+  }
+  control.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") show(); });
+  control.addEventListener("focus", () => { if (control.matches(":focus-visible")) show(); });
+  for (const event of ["pointerleave", "blur", "click"]) control.addEventListener(event, hideRailTip);
+}
+shortcuts.addEventListener("scroll", hideRailTip, { passive: true });
+window.addEventListener("resize", hideRailTip);
+window.addEventListener("hashchange", hideRailTip);
+document.addEventListener("keydown", event => { if (event.key === "Escape") hideRailTip(); });
 for (const [section, pages] of Object.entries(groups)) {
   const group = element("div", undefined, "rail-group");
   group.setAttribute("role", "group");
   group.setAttribute("aria-label", section);
   for (const [key, name] of Object.entries(pages)) {
     const item = link(key, "");
-    item.title = name;
     item.setAttribute("aria-label", name);
-    item.append(railIcon(pageIcons[key]), element("span", shortLabels[key] ?? name));
+    item.append(railIcon(pageIcons[key]));
+    attachRailTip(item);
     group.append(item);
   }
   shortcuts.append(group);
@@ -167,9 +191,10 @@ function setSidebarCollapsed(collapsed) {
   document.body.classList.toggle("sidebar-collapsed", collapsed);
   (collapsed ? rail : sidebar).append(fold);
   fold.setAttribute("aria-expanded", String(!collapsed));
-  fold.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
-  fold.setAttribute("aria-label", fold.title);
+  fold.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+  hideRailTip();
 }
+attachRailTip(fold);
 fold.onclick = () => {
   const collapsed = fold.getAttribute("aria-expanded") === "true";
   setSidebarCollapsed(collapsed);
@@ -181,7 +206,7 @@ railViewport.append(shortcuts);
 const railBrand = link("overview", "");
 railBrand.className = "brand";
 railBrand.setAttribute("aria-label", "zcontact Console overview");
-railBrand.title = "zcontact Console";
+attachRailTip(railBrand);
 railBrand.append(sidebar.querySelector(".brand .mark").cloneNode(true));
 rail.append(railBrand, railViewport);
 setSidebarCollapsed(localStorage.getItem("console-sidebar-collapsed") === "true");

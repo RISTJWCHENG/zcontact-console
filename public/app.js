@@ -1047,6 +1047,101 @@ function serviceHealth(shards) {
   return panel;
 }
 
+function serviceErrors() {
+  const panel = element("section", undefined, "panel");
+  panel.append(element("h2", "Error rate by service"), element("p", "Simulation · Dec 1, 2026 · UTC · 1-minute intervals · Threshold 1.00%"));
+  const services = [
+    ["Gateway", "#8885e6"], ["Queue", "#3399a7"], ["Inbox", "#c58cbe"]
+  ].map(([name, color], index) => {
+    const samples = Array.from({ length: 60 }, (_, minute) => {
+      const requests = 1700 + 300 * index + (minute * 193) % 950;
+      const spike = (minute + index * 6) % 19 === 8;
+      const failed = (minute * (7 + index) + index) % 11 + (spike ? 35 + index * 8 : 0);
+      return { requests, failed, rate: failed * 100 / requests };
+    });
+    return { name, color, samples, visible: true };
+  });
+  const legend = element("div", undefined, "filters");
+  const svgNS = "http://www.w3.org/2000/svg";
+  function shape(tag, attrs) {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  }
+  const plot = shape("svg", { viewBox: "0 0 760 145", preserveAspectRatio: "none", width: "100%", height: 145, role: "img", "aria-label": "Minute-by-minute service error percentages" });
+  plot.style.cursor = "crosshair";
+  const minute = element("input");
+  Object.assign(minute, { type: "range", min: 0, max: 59, value: 59 });
+  minute.setAttribute("aria-label", "Inspect minute");
+  minute.style.width = "100%";
+  const time = i => "11:" + String(i).padStart(2, "0");
+  const axis = element("div");
+  axis.style.cssText = "display:flex;justify-content:space-between;margin-left:40px";
+  for (const i of [0, 15, 30, 45, 59]) axis.append(element("small", time(i)));
+  const yAxis = element("div");
+  yAxis.style.cssText = "width:40px;flex:none;display:flex;flex-direction:column;justify-content:space-between;font-size:11px";
+  const ceiling = Math.ceil(Math.max(...services.flatMap(service => service.samples.map(sample => sample.rate))));
+  for (let tick = ceiling; tick >= 0; tick--) yAxis.append(element("span", tick + "%"));
+  const frame = element("div");
+  frame.style.cssText = "display:flex;align-items:stretch;margin-top:12px";
+  frame.append(yAxis, plot);
+  const title = element("h3");
+  const wrap = element("div", undefined, "table-wrap");
+  const table = element("table");
+  const header = table.createTHead().insertRow();
+  for (const name of ["Service", "Failed", "Requests", "Error rate"]) header.append(element("th", name));
+  const body = table.createTBody();
+  wrap.append(table);
+  const x = i => i * 760 / 59;
+  const y = rate => 144 - rate * 143 / ceiling;
+  function draw() {
+    plot.replaceChildren();
+    for (let tick = 0; tick <= ceiling; tick++) {
+      plot.append(shape("line", { x1: 0, x2: 760, y1: y(tick), y2: y(tick), stroke: tick === 1 ? "#e16b71" : "currentColor", opacity: tick === 1 ? 1 : .15, "stroke-dasharray": tick === 1 ? "6 4" : "none" }));
+    }
+    const position = Number(minute.value);
+    title.textContent = time(position) + " UTC";
+    minute.setAttribute("aria-valuetext", title.textContent);
+    body.replaceChildren();
+    for (const service of services.filter(item => item.visible)) {
+      const points = service.samples.map(({rate}, i) => x(i) + "," + y(rate)).join(" ");
+      plot.append(shape("polygon", { points: "0,145 " + points + " 760,145", fill: service.color, opacity: .09 }),
+        shape("polyline", { points, fill: "none", stroke: service.color, "stroke-width": 1.6, "vector-effect": "non-scaling-stroke" }));
+      const row = body.insertRow();
+      const sample = service.samples[position];
+      for (const value of [service.name, sample.failed, format(sample.requests), sample.rate.toFixed(2) + "%"]) row.insertCell().textContent = value;
+    }
+    plot.append(shape("line", { x1: x(position), x2: x(position), y1: 0, y2: 145, stroke: "currentColor", opacity: .55 }));
+  }
+  for (const service of services) {
+    const label = element("label");
+    label.style.cssText = "display:inline-flex;align-items:center;gap:5px";
+    const toggle = element("input");
+    toggle.type = "checkbox";
+    toggle.checked = true;
+    toggle.style.cssText = "width:16px;height:16px;min-height:0;accent-color:" + service.color;
+    toggle.onchange = () => {
+      service.visible = toggle.checked;
+      const last = services.filter(item => item.visible).length === 1;
+      for (const input of legend.querySelectorAll("input")) input.disabled = last && input.checked;
+      draw();
+    };
+    label.append(toggle, service.name);
+    legend.append(label);
+  }
+  function inspect(event) {
+    const rect = plot.getBoundingClientRect();
+    minute.value = Math.max(0, Math.min(59, Math.round((event.clientX - rect.left) * 59 / rect.width)));
+    draw();
+  }
+  plot.onpointermove = inspect;
+  plot.onpointerdown = inspect;
+  minute.oninput = draw;
+  panel.append(legend, frame, axis, minute, title, wrap);
+  draw();
+  return panel;
+}
+
 function latencyTrend() {
   const panel = element("section", undefined, "panel latency-trend");
   const rows = activityMetrics.latency.values.slice(-7);
@@ -1601,7 +1696,7 @@ function render(message = "") {
     view.append(cards);
   } else if (key === "metrics") {
     const busiest = [...state.tables.shards.rows].sort((a, b) => parseInt(b[3], 10) - parseInt(a[3], 10));
-    view.append(serviceHealth(busiest), trafficChart(), latencyTrend());
+    view.append(serviceErrors(), serviceHealth(busiest), trafficChart(), latencyTrend());
   } else if (key === "settings") settings();
   else directory(key, new URLSearchParams(query));
 }

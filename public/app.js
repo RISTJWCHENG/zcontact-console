@@ -1734,19 +1734,60 @@ function settings() {
 
 const accountToggle = document.querySelector("#login-toggle");
 const avatar = document.querySelector("#avatar");
-const photo = document.querySelector("#photo");
 let demoSignedIn = sessionStorage.getItem("demo-session") !== "signed-out";
-let photoUrl;
 const profileMenu = avatar.closest("details");
-const changePhoto = document.querySelector("#change-photo");
+
 function closeProfileMenu() {
   profileMenu.open = false;
   avatar.focus();
 }
-changePhoto.onclick = () => {
-  closeProfileMenu();
-  photo.click();
-};
+const appearanceBar = profileMenu.querySelector(".appearance-controls");
+const appearanceList = profileMenu.querySelector(".appearance-options");
+function closeAppearance() {
+  appearanceList.hidden = true;
+  for (const button of appearanceBar.children) button.setAttribute("aria-expanded", "false");
+}
+profileMenu.addEventListener("toggle", () => { if (!profileMenu.open) closeAppearance(); });
+function paletteControl(key, label, options) {
+  const storageKey = "console-" + key;
+  let selected = localStorage.getItem(storageKey);
+  if (!Object.hasOwn(options, selected)) selected = Object.keys(options)[0];
+  const trigger = element("button");
+  trigger.type = "button";
+  trigger.setAttribute("aria-expanded", "false");
+  function apply() {
+    document.body.dataset[key] = selected;
+    trigger.style.setProperty("--swatch", options[selected]);
+    trigger.title = label + " · " + selected;
+    trigger.setAttribute("aria-label", trigger.title);
+  }
+  apply();
+  trigger.onclick = () => {
+    const wasOpen = trigger.getAttribute("aria-expanded") === "true";
+    closeAppearance();
+    if (wasOpen) return;
+    appearanceList.replaceChildren();
+    for (const [name, color] of Object.entries(options)) {
+      const row = element("button", name);
+      row.type = "button";
+      row.style.setProperty("--swatch", color);
+      row.setAttribute("aria-pressed", String(name === selected));
+      row.onclick = () => {
+        selected = name;
+        localStorage.setItem(storageKey, name);
+        apply();
+        trigger.focus();
+        closeAppearance();
+      };
+      appearanceList.append(row);
+    }
+    trigger.setAttribute("aria-expanded", "true");
+    appearanceList.hidden = false;
+  };
+  appearanceBar.append(trigger);
+}
+paletteControl("surface", "Background", { Graphite: "#383c44", Midnight: "#243653", Forest: "#294039" });
+paletteControl("accent", "Text and accents", { Lavender: "#ac9aff", Sky: "#83bcf2", Mint: "#7ddbb9", Amber: "#edc480", Rose: "#eca2bd" });
 document.addEventListener("pointerdown", event => {
   if (profileMenu.open && !profileMenu.contains(event.target)) profileMenu.open = false;
 });
@@ -1756,33 +1797,10 @@ profileMenu.addEventListener("focusout", event => {
 profileMenu.addEventListener("keydown", event => {
   if (event.key === "Escape") closeProfileMenu();
 });
-photo.addEventListener("change", () => {
-  const file = photo.files[0];
-  photo.value = "";
-  if (!file || !demoSignedIn) return;
-  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
-    notice.textContent = "Choose a PNG, JPEG or WebP under 5 MB.";
-    return;
-  }
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = URL.createObjectURL(file);
-  const image = avatar.querySelector("img");
-  image.src = photoUrl;
-  image.hidden = false;
-  avatar.querySelector("span").hidden = true;
-});
 accountToggle.addEventListener("click", () => {
   closeProfileMenu();
   demoSignedIn = !demoSignedIn;
   sessionStorage.setItem("demo-session", demoSignedIn ? "signed-in" : "signed-out");
-  if (!demoSignedIn && photoUrl) {
-    URL.revokeObjectURL(photoUrl);
-    photoUrl = undefined;
-    const image = avatar.querySelector("img");
-    image.hidden = true;
-    image.removeAttribute("src");
-    avatar.querySelector("span").hidden = false;
-  }
   render();
 });
 const monitorToggle = element("button", "Monitor view", "secondary");
@@ -1801,7 +1819,6 @@ monitorToggle.onclick = () => {
 };
 function render(message = "") {
   accountToggle.textContent = demoSignedIn ? "Log out" : "Log in";
-  changePhoto.hidden = !demoSignedIn;
   nav.hidden = !demoSignedIn;
   fold.hidden = rail.hidden = !demoSignedIn;
   document.querySelector("#search").hidden = !demoSignedIn;

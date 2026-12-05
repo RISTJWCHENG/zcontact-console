@@ -1745,7 +1745,11 @@ const themeButtons = profileMenu.querySelectorAll("[data-theme-choice]");
 function applyTheme(theme) {
   document.body.dataset.theme = theme;
   for (const button of themeButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
+    const selected = button.dataset.themeChoice === theme;
+    button.setAttribute("aria-pressed", String(selected));
+    if (selected) {
+      profileMenu.querySelector(".theme-row > svg").replaceWith(button.querySelector("svg").cloneNode(true));
+    }
   }
 }
 applyTheme(localStorage.getItem("console-theme") === "light" ? "light" : "dark");

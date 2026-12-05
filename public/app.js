@@ -1753,7 +1753,12 @@ headerDock.addEventListener("pointerdown", revealHeader);
 let lastScrollTop = Math.max(0, window.scrollY);
 window.addEventListener("scroll", () => {
   const top = Math.max(0, window.scrollY);
-  if (top < lastScrollTop) revealHeader();
+  if (top < lastScrollTop) {
+    revealHeader();
+  } else if (top > lastScrollTop) {
+    clearTimeout(hideHeaderTimer);
+    headerDock.classList.remove("revealed");
+  }
   lastScrollTop = top;
 }, { passive: true });
 document.querySelector(".header-reveal").addEventListener("click", () => {

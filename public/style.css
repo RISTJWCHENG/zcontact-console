@@ -399,7 +399,7 @@ button.danger { color: #96263a; }
 .range-actions .exact-toggle { color: #5846a9; }
 .exact-fields:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
 .date-menu .exact-fields input:focus { border-color: #697582; background-color: #f8f9fa; outline: none; }
-.date-menu .exact-fields label:focus-within { color: #384453; }
+.date-menu .exact-fields label:focus-within { color: var(--control-ink); }
 .date-menu :is(button,summary):focus-visible { outline: 1px solid #687481; outline-offset: 2px; }
 .date-menu .range-rail input:focus-visible { outline: none; }
 .date-menu .range-rail input:focus-visible::-webkit-slider-thumb { border-color: #435061; box-shadow: 0 0 0 2px #dde2e7; }
@@ -741,17 +741,7 @@ details[open] > summary {
 #header-search-panel button.search-clear:not([hidden]):hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 #header-search-panel button.search-clear:focus-visible { outline: 1px solid var(--active-field-border); outline-offset: -2px; }
 
-body[data-accent=Lavender] { --ink-dark: #c5b7ff; }
-body[data-accent=Sky] { --ink-dark: #aad5ff; }
-body[data-accent=Mint] { --ink-dark: #a4e7ca; }
-body[data-accent=Amber] { --ink-dark: #f0d19a; }
-body[data-accent=Rose] { --ink-dark: #f2b7cc; }
-body[data-surface=Midnight] { --canvas-dark: #172131; --card-dark: #242f41; --bar-dark: #202b3b; }
-body[data-surface=Forest] { --canvas-dark: #18251f; --card-dark: #25352e; --bar-dark: #1f2e27; }
-body[data-surface] main { --purple: var(--ink-dark); --page-background: var(--canvas-dark,#17191d); background: var(--page-background); }
-body[data-surface] :is(.panel,.metric) { background: var(--card-dark,#24272d); }
-body[data-surface] .topbar { background: var(--bar-dark,#202227); }
-body[data-accent] main :is(h1,h2) { color: color-mix(in srgb, currentColor 75%, var(--purple)); }
+body main { background: var(--page-background); }
 .header-search #search:hover, .header-search #search:focus-visible { color: var(--purple); }
 .profile-options .open-app { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; min-height: var(--control-height); color: var(--control-ink); font-size: 13px; border-radius: var(--control-radius); }
 .profile-options .open-app:hover { background: #f0f2f4; text-decoration: none; }
@@ -762,17 +752,8 @@ body[data-accent] main :is(h1,h2) { color: color-mix(in srgb, currentColor 75%, 
 .appearance-options button { display: flex; align-items: center; gap: 8px; }
 .appearance-options button[aria-pressed=true]::after { content: "✓"; margin-inline-start: auto; }
 
-/* The date picker uses its own light control surface inside the dark console. */
-#view .date-menu .date-options {
-  color-scheme: light; color: #242936; background: white; border: 1px solid #dedfe5;
-  --control-ink: #41465b; --control-edge: #dedfe5; --muted: #656b76; --active-field-border: #7361c5;
-}
-#view .date-menu .date-options .date-shortcuts { background: white; }
-#view .date-menu .date-options :is(button,input[type=date]) { color: #363b46; background: white; border-color: #dedfe5; font-weight: 400; }
-#view .date-menu .date-options button:hover { background: #f6f5fa; }
-
-#view .date-menu .date-options .range-rail input { background: transparent; border: none; }
-#view .date-menu .date-options .range-track { background: linear-gradient(to right,#dedfe5 var(--start),#7562c8 var(--start) var(--end),#dedfe5 var(--end)); }
+#view .date-menu .range-rail input { background: transparent; border: 0; }
+#view .date-menu .range-track { background: linear-gradient(to right,var(--control-edge) var(--start),#9380dc var(--start) var(--end),var(--control-edge) var(--end)); }
 #module-rail a[href="#canisters"] svg { stroke-width: .95; stroke-linecap: butt; }
 .profile-menu .profile-options, dialog { color: #e6e9f1; background: #252a32; --control-ink: #e6e9f1; border-color: #424a56; }
 .profile-options :is(#login-toggle,button) { color: #e6e9f1; background-color: #252a32; }
@@ -785,19 +766,12 @@ body[data-accent] main :is(h1,h2) { color: color-mix(in srgb, currentColor 75%, 
 #dialog select::picker(select) { background: #242b34; color: #e4e9ef; }
 #dialog select option:is(:checked,:hover,:focus-visible) { background: #414958; color: white; }
 #dialog select { --control-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 8 4 4 4-4' fill='none' stroke='%23ced5df' stroke-width='1.65'/%3E%3C/svg%3E"); }
-#view .date-menu[open] > summary { color: #363b46; background-color: white; border-color: #7969b0; }
-#view .date-menu .date-options :is(.date-shortcuts,.range-actions) button { min-height: 40px; border: 1px solid #dedfe5; }
-#view .date-menu .date-options .date-shortcuts button[aria-pressed=true] { border-color: #8372bc; background: #eee9fa; color: #433267; }
-
-.header-dock { position: sticky; top: 0; height: 0; z-index: 11; }
-.header-dock .header-reveal { position: absolute; inset: 0 0 auto; width: 100%; height: 9px; min-height: 0; border: 0; padding: 0; background: transparent; }
-.header-dock .topbar { position: relative; transform: translateY(-100%); pointer-events: none; transition: transform 160ms ease-out; }
-.header-dock:is(.revealed,:has(:focus-visible,.profile-menu[open],#header-search-panel:not([hidden]))) .topbar { transform: none; pointer-events: auto; }
-@media (hover: none) {
-  .header-dock .header-reveal { height: 14px; }
-  .header-reveal::after { content: ""; display: block; width: 32px; height: 3px; margin: auto; border-radius: 4px; background: #797e8a; }
+#view .date-menu .date-options :is(.date-shortcuts,.range-actions) button { min-height: 40px; border: 1px solid var(--control-edge); }
+#view .date-menu .date-options button[aria-pressed=true] { border-color: #9c89dd; }
+@media (max-width: 700px) {
+  body { padding-top: 56px; }
+  body .topbar { position: fixed; inset: 0 0 auto; height: 56px; }
 }
-@media (prefers-reduced-motion: reduce) { .header-dock .topbar { transition: none; } }
 .profile-menu .profile-options { width: min(250px, calc(100vw - 28px)); padding: 7px; color: #f0f1f8; background: #171b24; border: 1px solid #565b70; border-radius: 15px; }
 #avatar + .profile-options :is(.open-app,#login-toggle,.theme-row) { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 7px 12px; color: inherit; background: transparent; font: 500 15px/1.3 system-ui,sans-serif; }
 #avatar + .profile-options :is(.open-app,#login-toggle):hover { background: #2a2e3b; }
@@ -807,5 +781,29 @@ body[data-accent] main :is(h1,h2) { color: color-mix(in srgb, currentColor 75%, 
 #avatar + .profile-options .appearance-controls button { width: 24px; height: 24px; min-height: 24px; background: var(--swatch); }
 .appearance-controls button::before { content: none; }
 .appearance-controls button svg { width: 16px; height: 16px; color: white; }
-#avatar + .profile-options button[data-palette=surface] { background: color-mix(in srgb,var(--swatch) 60%,#9d78db); }
-#avatar + .profile-options .appearance-controls button:is(:hover,[aria-expanded=true]) { outline: 1px solid #d5c9fa; }
+#avatar + .profile-options .appearance-controls button[aria-pressed=true] { background: #66518d; }
+#avatar + .profile-options .appearance-controls button:is(:hover,:focus-visible) { outline: 1px solid #ac97dc; }
+
+:root:has(body[data-theme=light]) { color-scheme: light; background: white; }
+body[data-theme=light] { color-scheme: light; color: #242936; background: #fff; --purple: #58459c; --muted: #525d70; --line: #d7dbe3; --control-edge: #cdd1db; --control-ink: #303746; }
+body[data-theme=light] main { --page-background: #fff; --line: #d7dbe3; --muted: #525d70; --control-edge: #cdd1db; --control-ink: #303746; --purple: #58459c; --plot-direct: #6351ae; --plot-community: #277b83; --plot-grid: #dde0e8; color: #242936; }
+body[data-theme=light] :is(.topbar,.panel,.metric,.profile-options,.activity-options,.date-shortcuts,.sidebar,dialog) { background: white; color: #242936; border-color: var(--line); }
+body[data-theme=light] .topbar { box-shadow: 0 1px 0 var(--line); }
+body[data-theme=light] #breadcrumb, body[data-theme=light] :is(.brand small,.nav-group p,.metric strong,.distribution-list a,.profile-options svg,.settings-grid label,.directory-panel label,.preset-preview label,.chart-detail,.activity-days button,.brand,.rail-fold,.hosting-note) { color: #394257; }
+body[data-theme=light] #view :is(button:not(.activity-heat button,.activity-days button),input:not([type=range]),select,summary), body[data-theme=light] #dialog :is(button,select,input,textarea) { background-color: white; color: #303746; border-color: #cdd1db; }
+body[data-theme=light] #view select, body[data-theme=light] #dialog select { color-scheme: light; background-image: var(--control-chevron); }
+body[data-theme=light] #view :is(.activity-options,.date-shortcuts), body[data-theme=light] :is(#dialog,#view) select::picker(select) { color: #303746; background: white; }
+body[data-theme=light] :is(#view,#dialog) :is(select option:is(:checked,:hover,:focus-visible),button[aria-pressed=true],button:not(:disabled,.activity-heat button):hover), body[data-theme=light] #avatar + .profile-options :is(.open-app,#login-toggle):hover { background-color: #eeeaf7; color: #45366c; }
+body[data-theme=light] :is(.donut-center,.panel th,.filter-scope span,.theme-row .appearance-controls), body[data-theme=light] #view tbody tr:is(:hover,:focus-within) { background: #f0f2f7; color: #414958; }
+body[data-theme=light] #dialog { --muted: #525d70; --purple: #58459c; --line: #d7dbe3; --control-edge: #cdd1db; }
+body[data-theme=light] #module-rail { background: #f7f8fb; border-color: #d7dbe3; }
+body[data-theme=light] .rail-viewport::before { background: linear-gradient(#f7f8fb,transparent); }
+body[data-theme=light] .rail-viewport::after { background: linear-gradient(transparent,#f7f8fb); }
+body[data-theme=light] :is(#module-rail,.nav-group) a:not([aria-current=page]) { color: #485368; }
+body[data-theme=light] :is(#module-rail,.nav-group) a:not(.brand,[aria-current=page]):hover { background: #e8ebf3; }
+body[data-theme=light] .nav-group a[aria-current=page] { color: white; }
+body[data-theme=light] .appearance-controls button:not([aria-pressed=true]) svg { color: #576175; }
+body[data-theme=light].sidebar-collapsed #module-rail:not([hidden]) { background-color: #f7f8fb; }
+body[data-theme=light] #view .activity-days button:is(:hover,[aria-pressed=true]) { color: #44316d; }
+body[data-theme=light] .distribution-list a:hover { background-color: #edeaf5; color: #39304d; }
+body[data-theme=light] #avatar + .profile-options .appearance-controls button:not([aria-pressed=true]) { background: transparent; }

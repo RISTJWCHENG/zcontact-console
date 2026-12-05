@@ -1741,52 +1741,20 @@ function closeProfileMenu() {
   profileMenu.open = false;
   avatar.focus();
 }
-const headerDock = document.querySelector(".header-dock");
-let hideHeaderTimer;
-function revealHeader() {
-  headerDock.classList.add("revealed");
-  clearTimeout(hideHeaderTimer);
-  hideHeaderTimer = setTimeout(() => headerDock.classList.remove("revealed"), 3000);
+const themeButtons = profileMenu.querySelectorAll("[data-theme-choice]");
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  for (const button of themeButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
+  }
 }
-headerDock.addEventListener("pointermove", revealHeader);
-headerDock.addEventListener("pointerdown", revealHeader);
-let lastScrollTop = Math.max(0, window.scrollY);
-window.addEventListener("scroll", () => {
-  const top = Math.max(0, window.scrollY);
-  if (top < lastScrollTop) {
-    revealHeader();
-  } else if (top > lastScrollTop) {
-    clearTimeout(hideHeaderTimer);
-    headerDock.classList.remove("revealed");
-  }
-  lastScrollTop = top;
-}, { passive: true });
-document.querySelector(".header-reveal").addEventListener("click", () => {
-  const search = document.querySelector("#search");
-  (search.hidden ? avatar : search).focus();
-});
-const appearanceBar = profileMenu.querySelector(".appearance-controls");
-function paletteControl(key, label, options) {
-  const storageKey = "console-" + key;
-  const names = Object.keys(options);
-  const trigger = appearanceBar.querySelector(`[data-palette="${key}"]`);
-  let selected = localStorage.getItem(storageKey);
-  if (!Object.hasOwn(options, selected)) selected = names[0];
-  function apply() {
-    document.body.dataset[key] = selected;
-    trigger.style.setProperty("--swatch", options[selected]);
-    trigger.title = label + ": " + selected + ". Click for next color.";
-    trigger.setAttribute("aria-label", trigger.title);
-  }
-  trigger.onclick = () => {
-    selected = names[(names.indexOf(selected) + 1) % names.length];
-    apply();
-    localStorage.setItem(storageKey, selected);
+applyTheme(localStorage.getItem("console-theme") === "light" ? "light" : "dark");
+for (const button of themeButtons) {
+  button.onclick = () => {
+    applyTheme(button.dataset.themeChoice);
+    localStorage.setItem("console-theme", button.dataset.themeChoice);
   };
-  apply();
 }
-paletteControl("surface", "Background", { Graphite: "#383c44", Midnight: "#243653", Forest: "#294039" });
-paletteControl("accent", "Text and accents", { Lavender: "#ac9aff", Sky: "#83bcf2", Mint: "#7ddbb9", Amber: "#edc480", Rose: "#eca2bd" });
 document.addEventListener("pointerdown", event => {
   if (profileMenu.open && !profileMenu.contains(event.target)) profileMenu.open = false;
 });

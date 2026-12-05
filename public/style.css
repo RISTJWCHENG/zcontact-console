@@ -446,8 +446,7 @@ button.danger { color: #96263a; }
 .heat-scale i { width: 52px; height: 6px; border-radius: 3px; background: linear-gradient(90deg,hsl(249 46% 95%),hsl(249 46% 43%)); }
 
 :root {
-  --control-height: 40px;
-  --dropdown-height: 34px;
+  --control-height: 32px;
   --menu-radius: 12px;
   --menu-shadow: 0 8px 26px #1e214520;
   --arrow-inset: 11px;
@@ -457,7 +456,7 @@ button.danger { color: #96263a; }
   --control-leading: 20px;
 }
 @media (pointer: coarse), (max-width: 700px) {
-  :root { --control-height: 44px; --dropdown-height: 38px; }
+  :root { --control-height: 36px; }
 }
 :is(#login-toggle, button, select, summary):not(.activity-days button, .activity-heat button) {
   box-sizing: border-box;
@@ -510,7 +509,7 @@ select:not([multiple]) {
   }
   select option {
     box-sizing: border-box;
-    min-height: calc(var(--dropdown-height) - 4px);
+    min-height: calc(var(--control-height) - 4px);
     padding: 4px 10px;
     align-items: center;
     border-radius: var(--control-radius);
@@ -770,14 +769,14 @@ body main { background: var(--page-background); }
 #dialog select::picker(select) { background: #242b34; color: #e4e9ef; }
 #dialog select option:is(:checked,:hover,:focus-visible) { background: #414958; color: white; }
 #dialog select { --control-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 8 4 4 4-4' fill='none' stroke='%23ced5df' stroke-width='1.65'/%3E%3C/svg%3E"); }
-#view .date-menu .date-options :is(.date-shortcuts,.range-actions) button { min-height: 40px; border: 1px solid var(--control-edge); }
+#view .date-menu .date-options :is(.date-shortcuts,.range-actions) button { min-height: var(--control-height); border: 1px solid var(--control-edge); }
 #view .date-menu .date-options button[aria-pressed=true] { border-color: #9c89dd; }
 @media (max-width: 700px) {
   body { padding-top: 56px; }
   body .topbar { position: fixed; inset: 0 0 auto; height: 56px; }
 }
 .profile-menu .profile-options { width: min(250px, calc(100vw - 28px)); padding: 7px; color: #f0f1f8; background: #171b24; border: 1px solid #565b70; border-radius: 15px; }
-#avatar + .profile-options :is(.open-app,#login-toggle,.theme-row) { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 7px 12px; color: inherit; background: transparent; font: 500 15px/1.3 system-ui,sans-serif; }
+#avatar + .profile-options :is(.open-app,#login-toggle,.theme-row) { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: var(--control-height); padding: 3px 12px; color: inherit; background: transparent; font: 500 15px/1.3 system-ui,sans-serif; }
 #avatar + .profile-options :is(.open-app,#login-toggle):hover { background: #2a2e3b; }
 .profile-options svg { width: 19px; height: 19px; flex: none; color: #d7d9e8; }
 .open-app > span { margin-inline-start: auto; }
@@ -813,11 +812,18 @@ body[data-theme=light] .distribution-list a:hover { background-color: #edeaf5; c
 body[data-theme=light] #avatar + .profile-options .appearance-controls button:not([aria-pressed=true]) { background: transparent; }
 
 :is(#view,#dialog) :is(select:not([multiple]):not([size]),.activity-menu > summary,.alert-records > summary) {
-  height: var(--dropdown-height); min-height: var(--dropdown-height); padding-block: 3px;
+  height: var(--control-height); min-height: var(--control-height); padding-block: 3px;
 }
-#view .activity-options > button { min-height: calc(var(--dropdown-height) - 4px); padding-block: 4px; }
+#view .activity-options > button { min-height: calc(var(--control-height) - 4px); padding-block: 4px; }
 #view .activity-options > button + button { margin-block-start: 4px; }
 body[data-theme=dark] :is(#view,#dialog) :is(.primary,.secondary,.row-action,.text-button,select,summary,.activity-options button,.alert-breakdown button):is(:hover,:active):not(:disabled) {
   background-color: #363e4b; color: #eef1f7;
 }
 body[data-theme=dark] :is(button,summary,select,a) { -webkit-tap-highlight-color: rgb(168 151 215 / 18%); }
+
+:is(#view,#dialog) :is(.primary,.secondary,.text-button,.row-action,.exact-toggle,.date-shortcuts button,.alert-breakdown button,
+  input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden])) {
+  box-sizing: border-box; min-height: var(--control-height); padding-block: 3px; line-height: 20px;
+}
+:is(#view,#dialog) input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]) { height: var(--control-height); }
+.directory-panel tbody td { padding-block: 5px; }

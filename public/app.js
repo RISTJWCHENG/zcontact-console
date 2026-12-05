@@ -881,7 +881,7 @@ function trafficChart() {
           const mid = x-step/2;
           path += " C"+mid+" "+points[i-1][1]+" "+mid+" "+y+" "+x+" "+y;
         }
-        shape("path",{d:path,stroke:color,fill:"none","stroke-width":3,"vector-effect":"non-scaling-stroke"});
+        shape("path",{d:path,stroke:color,fill:"none","stroke-width":2,"vector-effect":"non-scaling-stroke"});
       }
     }
     legend.replaceChildren(...data.series.map((label,i) => element("span",label,i ? "community-key" : "direct-key")));
@@ -1265,7 +1265,7 @@ function latencyTrend() {
   }
   for (const [series,color] of ["var(--plot-direct)","var(--plot-community)"].entries()) {
     const points = rows.map((row,i) => (40+98*i)+","+(94-row[series]/5)).join(" ");
-    add("polyline",{points,stroke:color,fill:"none","stroke-width":2.4});
+    add("polyline",{points,stroke:color,fill:"none","stroke-width":2,"vector-effect":"non-scaling-stroke"});
   }
   const dates = activityDates.slice(-7);
   dates.forEach((date,i) => add("text",{x:40+98*i,y:112,"text-anchor":"middle"},weekday.format(date)));

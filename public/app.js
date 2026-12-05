@@ -139,9 +139,15 @@ const iconDots = {
   communities: [[12, 12, 1.65]],
   groups: [[12, 4.9, 2.75], [3.5, 18, 2.2], [12, 18, 2.2], [20.5, 18, 2.2]]
 };
+// Center asymmetric glyph outlines within their shared 24-unit frame.
+const railViewBoxes = {
+  resources: "0 -1.25 24 24", logging: "0.5 0 24 24",
+  groups: "0 -0.825 24 24", channels: "0 -0.25 24 24",
+  incidents: "0 -0.5 24 24", quotas: "0.5 0 24 24", audit: "0 0.5 24 24"
+};
 function railIcon(path, key) {
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("viewBox", railViewBoxes[key] ?? "0 0 24 24");
   icon.setAttribute("aria-hidden", "true");
   const glyph = document.createElementNS(icon.namespaceURI, "path");
   glyph.setAttribute("d", path);

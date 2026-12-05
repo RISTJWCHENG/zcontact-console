@@ -676,23 +676,23 @@ body .search-results :is(a,button):hover { background: #39414e; color: white; }
 }
 #module-rail .rail-pages a:is(:hover,[aria-current=page]) { background-clip: padding-box; }
 #module-rail .rail-pages a:hover, .nav-group a:hover { background-color: #2a3039; color: #eff2f8; }
-:where(.rail-pages, .nav-group) a[href="#settings"] { --page-tint: #695780; }
-:where(.rail-pages, .nav-group) a[href="#resources"] { --page-tint: #367467; }
-:where(.rail-pages, .nav-group) a[href="#tracing"] { --page-tint: #57548a; }
-:where(.rail-pages, .nav-group) a[href="#logging"] { --page-tint: #626d38; }
-:where(.rail-pages, .nav-group) a[href="#metrics"] { --page-tint: #39728c; }
-:where(.rail-pages, .nav-group) a[href="#users"] { --page-tint: #49669b; }
-:where(.rail-pages, .nav-group) a[href="#groups"] { --page-tint: #805a87; }
-:where(.rail-pages, .nav-group) a[href="#communities"] { --page-tint: #4f7547; }
-:where(.rail-pages, .nav-group) a[href="#channels"] { --page-tint: #347579; }
-:where(.rail-pages, .nav-group) a[href="#incidents"] { --page-tint: #95545a; }
-:where(.rail-pages, .nav-group) a[href="#canisters"] { --page-tint: #326e82; }
-:where(.rail-pages, .nav-group) a[href="#shards"] { --page-tint: #67529a; }
-:where(.rail-pages, .nav-group) a[href="#archives"] { --page-tint: #896140; }
-:where(.rail-pages, .nav-group) a[href="#quotas"] { --page-tint: #79692e; }
-:where(.rail-pages, .nav-group) a[href="#bans"] { --page-tint: #894d71; }
-:where(.rail-pages, .nav-group) a[href="#security"] { --page-tint: #405d4c; }
-:where(.rail-pages, .nav-group) a[href="#audit"] { --page-tint: #775d60; }
+body:has(#nav a[aria-current=page][href="#settings"]) { --page-tint: #695780; }
+body:has(#nav a[aria-current=page][href="#resources"]) { --page-tint: #367467; }
+body:has(#nav a[aria-current=page][href="#tracing"]) { --page-tint: #57548a; }
+body:has(#nav a[aria-current=page][href="#logging"]) { --page-tint: #626d38; }
+body:has(#nav a[aria-current=page][href="#metrics"]) { --page-tint: #39728c; }
+body:has(#nav a[aria-current=page][href="#users"]) { --page-tint: #49669b; }
+body:has(#nav a[aria-current=page][href="#groups"]) { --page-tint: #805a87; }
+body:has(#nav a[aria-current=page][href="#communities"]) { --page-tint: #4f7547; }
+body:has(#nav a[aria-current=page][href="#channels"]) { --page-tint: #347579; }
+body:has(#nav a[aria-current=page][href="#incidents"]) { --page-tint: #95545a; }
+body:has(#nav a[aria-current=page][href="#canisters"]) { --page-tint: #326e82; }
+body:has(#nav a[aria-current=page][href="#shards"]) { --page-tint: #67529a; }
+body:has(#nav a[aria-current=page][href="#archives"]) { --page-tint: #896140; }
+body:has(#nav a[aria-current=page][href="#quotas"]) { --page-tint: #79692e; }
+body:has(#nav a[aria-current=page][href="#bans"]) { --page-tint: #894d71; }
+body:has(#nav a[aria-current=page][href="#security"]) { --page-tint: #405d4c; }
+body:has(#nav a[aria-current=page][href="#audit"]) { --page-tint: #775d60; }
 #module-rail .rail-pages a[aria-current=page], .nav-group a[aria-current=page] { background-color: var(--page-tint, #536477); color: #fff; }
 .rail-pages a:focus-visible, .nav-group a:focus-visible { outline: 1px solid #bdc9db; outline-offset: -2px; }
 
@@ -827,3 +827,10 @@ body[data-theme=dark] :is(button,summary,select,a) { -webkit-tap-highlight-color
 }
 :is(#view,#dialog) input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]) { height: var(--control-height); }
 .directory-panel tbody td { padding-block: 5px; }
+
+/* The selected sidebar link and the selected menu row share one route color. */
+body[data-theme] :is(#view,#dialog) :is(select option:checked,.activity-options button[aria-pressed=true]) {
+  background-color: var(--page-tint,#536477) !important;
+  color: white !important;
+}
+body[data-theme] .activity-options button[aria-pressed=true] small { color: inherit; }

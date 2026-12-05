@@ -1741,6 +1741,10 @@ function closeProfileMenu() {
   profileMenu.open = false;
   avatar.focus();
 }
+document.querySelector(".header-reveal").addEventListener("click", () => {
+  const search = document.querySelector("#search");
+  (search.hidden ? avatar : search).focus();
+});
 const appearanceBar = profileMenu.querySelector(".appearance-controls");
 const appearanceList = profileMenu.querySelector(".appearance-options");
 function closeAppearance() {
@@ -1752,8 +1756,7 @@ function paletteControl(key, label, options) {
   const storageKey = "console-" + key;
   let selected = localStorage.getItem(storageKey);
   if (!Object.hasOwn(options, selected)) selected = Object.keys(options)[0];
-  const trigger = element("button");
-  trigger.type = "button";
+  const trigger = appearanceBar.querySelector(`[data-palette="${key}"]`);
   trigger.setAttribute("aria-expanded", "false");
   function apply() {
     document.body.dataset[key] = selected;
@@ -1784,7 +1787,7 @@ function paletteControl(key, label, options) {
     trigger.setAttribute("aria-expanded", "true");
     appearanceList.hidden = false;
   };
-  appearanceBar.append(trigger);
+
 }
 paletteControl("surface", "Background", { Graphite: "#383c44", Midnight: "#243653", Forest: "#294039" });
 paletteControl("accent", "Text and accents", { Lavender: "#ac9aff", Sky: "#83bcf2", Mint: "#7ddbb9", Amber: "#edc480", Rose: "#eca2bd" });
@@ -1804,7 +1807,7 @@ accountToggle.addEventListener("click", () => {
   render();
 });
 function render(message = "") {
-  accountToggle.textContent = demoSignedIn ? "Log out" : "Log in";
+  accountToggle.querySelector("span").textContent = demoSignedIn ? "Log out" : "Log in";
   nav.hidden = !demoSignedIn;
   fold.hidden = rail.hidden = !demoSignedIn;
   document.querySelector("#search").hidden = !demoSignedIn;

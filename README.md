@@ -1,6 +1,6 @@
 # zcontact Console
 
-English-language administration console for the zcontact social app. The console uses a dark interface. The interface uses simulated traffic, canister health, alerts and directory records. The demo session does not authenticate production administrators.
+English-language administration console for the zcontact social app. The console defaults to a dark theme. Choose the sun or moon in the account menu to switch between light and dark. The interface uses simulated traffic, canister health, alerts and directory records. The demo session does not authenticate production administrators.
 
 This repository is the development and release target for zcontact Console.
 

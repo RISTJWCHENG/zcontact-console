@@ -121,7 +121,7 @@ const pageIcons = {
   overview: "M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z",
   users: "M4.6 2.2h14.8q2.2 0 2.2 2.2v15.2q0 2.2-2.2 2.2H4.6q-2.2 0-2.2-2.2V4.4q0-2.2 2.2-2.2z M11.4 7h6.5 M11.4 12h6.5 M11.4 17h6.5",
   channels: "M5 2h17l-3 3H2z M5 7.5h17l-3 3H2z M5 13h17l-3 3H2z M5 18.5h17l-3 3H2z",
-  canisters: "M1.25 4.35a4.7 2.08 0 1 0 9.4 0a4.7 2.08 0 1 0-9.4 0z M1.25 4.35v16.1a4.7 2.08 0 0 0 9.4 0V4.35 M13.35 4.35a4.7 2.08 0 1 0 9.4 0a4.7 2.08 0 1 0-9.4 0z M13.35 4.35v16.1a4.7 2.08 0 0 0 9.4 0V4.35",
+  canisters: "M1.2 5.2a4 1.8 0 1 0 8 0a4 1.8 0 1 0-8 0z M1.2 5.2v13.6q4 2.8 8 0V5.2 M10.7 4.1q3.4-1.6 5.8 1.1v13.6q-2.7 2.1-5.8.8 M16.5 5.2q-1.6 2-4.9 1.9 M17.9 4.1q3.1-1.6 5.1 1.1v13.6q-2.3 2-5.1.8 M23 5.2q-1.4 2-4.2 1.9",
   shards: "M12 2l8 5-8 5-8-5z M4 12l8 5 8-5 M4 17l8 5 8-5",
   incidents: "M12 3 2 20h20z M12 9v5 M12 16v1",
   audit: "M13 21H2V2h20v12 M5.5 6h13 M5.5 9h13 M5.5 12h13 M5.5 15h5 M19.5 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0z M18.5 19.5l3.5 3.5",
@@ -134,7 +134,7 @@ const pageIcons = {
   security: "M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z M8 12l3 3 5-6",
 };
 const iconDots = {
-  canisters: [[4.25, 9.25, .76], [4.25, 13.15, .76], [4.25, 17.05, .76], [7.7, 9.25, .76], [7.7, 13.15, .76], [7.7, 17.05, .76], [16.4, 9.25, .76], [16.4, 13.15, .76], [16.4, 17.05, .76], [19.8, 9.25, .76], [19.8, 13.15, .76], [19.8, 17.05, .76]],
+  canisters: [[3.6, 11, .65], [6.8, 11, .65], [3.6, 14.7, .65], [6.8, 14.7, .65], [13.1, 11, .65], [13.1, 14.7, .65], [20.1, 11, .65], [20.1, 14.7, .65]],
   users: [[7.4, 7, 1.2], [7.4, 12, 1.2], [7.4, 17, 1.2]],
   communities: [[12, 12, 1.65]],
   groups: [[12, 4.9, 2.75], [3.5, 18, 2.2], [12, 18, 2.2], [20.5, 18, 2.2]]
@@ -1803,28 +1803,12 @@ accountToggle.addEventListener("click", () => {
   sessionStorage.setItem("demo-session", demoSignedIn ? "signed-in" : "signed-out");
   render();
 });
-const monitorToggle = element("button", "Monitor view", "secondary");
-monitorToggle.type = "button";
-monitorToggle.id = "monitor-view";
-document.querySelector(".page-head").append(monitorToggle);
-let monitorPreferred = localStorage.getItem("console-workbench-theme") !== "off";
-function displayMonitor(active) {
-  document.body.classList.toggle("monitor-view", active);
-  monitorToggle.setAttribute("aria-pressed", String(active));
-}
-monitorToggle.onclick = () => {
-  monitorPreferred = !monitorPreferred;
-  localStorage.setItem("console-workbench-theme", monitorPreferred ? "on" : "off");
-  displayMonitor(monitorPreferred);
-};
 function render(message = "") {
   accountToggle.textContent = demoSignedIn ? "Log out" : "Log in";
   nav.hidden = !demoSignedIn;
   fold.hidden = rail.hidden = !demoSignedIn;
   document.querySelector("#search").hidden = !demoSignedIn;
   if (!demoSignedIn) {
-    monitorToggle.hidden = true;
-    displayMonitor(false);
     document.querySelector("#title").textContent = "Signed out";
     document.querySelector("#breadcrumb").textContent = "Console";
     document.querySelector("#subtitle").textContent = "Log in to reopen the demo workspace.";
@@ -1836,8 +1820,6 @@ function render(message = "") {
   const key = route === "search" || Object.hasOwn(labels, route) ? route : "overview";
   const pageTitle = key === "search" ? "Search results" : labels[key];
   const searchTerm = new URLSearchParams(query).get("q")?.trim() ?? "";
-  monitorToggle.hidden = false;
-  displayMonitor(monitorPreferred);
   document.querySelector("#breadcrumb").textContent = "Console / " + pageTitle;
   document.querySelector("#title").textContent = pageTitle;
   document.querySelector("#subtitle").textContent = {

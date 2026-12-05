@@ -685,7 +685,7 @@ body.monitor-view { background: #15191f; }
 :where(.rail-pages, .nav-group) a[href="#communities"] { --page-tint: #4f7547; }
 :where(.rail-pages, .nav-group) a[href="#channels"] { --page-tint: #347579; }
 :where(.rail-pages, .nav-group) a[href="#incidents"] { --page-tint: #95545a; }
-:where(.rail-pages, .nav-group) a[href="#canisters"] { --page-tint: #4a5967; }
+:where(.rail-pages, .nav-group) a[href="#canisters"] { --page-tint: #326e82; }
 :where(.rail-pages, .nav-group) a[href="#shards"] { --page-tint: #67529a; }
 :where(.rail-pages, .nav-group) a[href="#archives"] { --page-tint: #896140; }
 :where(.rail-pages, .nav-group) a[href="#quotas"] { --page-tint: #79692e; }
@@ -742,3 +742,25 @@ details[open] > summary {
 }
 #header-search-panel button.search-clear:not([hidden]):hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 #header-search-panel button.search-clear:focus-visible { outline: 1px solid var(--active-field-border); outline-offset: -2px; }
+
+body[data-accent=Lavender] { --ink-light: #65539f; --ink-dark: #c5b7ff; }
+body[data-accent=Sky] { --ink-light: #285d91; --ink-dark: #aad5ff; }
+body[data-accent=Mint] { --ink-light: #226b52; --ink-dark: #a4e7ca; }
+body[data-accent=Amber] { --ink-light: #815719; --ink-dark: #f0d19a; }
+body[data-accent=Rose] { --ink-light: #8d4160; --ink-dark: #f2b7cc; }
+body[data-surface=Midnight] { --canvas-light: #edf2fa; --canvas-dark: #172131; --card-dark: #242f41; --bar-dark: #202b3b; }
+body[data-surface=Forest] { --canvas-light: #eef5f1; --canvas-dark: #18251f; --card-dark: #25352e; --bar-dark: #1f2e27; }
+body[data-surface] main { --purple: var(--ink-light); --page-background: var(--canvas-light,#f5f6fb); background: var(--page-background); }
+body.monitor-view[data-surface] main { --purple: var(--ink-dark); --page-background: var(--canvas-dark,#17191d); }
+body.monitor-view[data-surface] :is(.panel,.metric) { background: var(--card-dark,#24272d); }
+body.monitor-view[data-surface] .topbar { background: var(--bar-dark,#202227); }
+body[data-accent] main :is(h1,h2) { color: color-mix(in srgb, currentColor 75%, var(--purple)); }
+.header-search #search:hover, .header-search #search:focus-visible { color: var(--purple); }
+.profile-options .open-app { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; min-height: var(--control-height); color: var(--control-ink); font-size: 13px; border-radius: var(--control-radius); }
+.profile-options .open-app:hover { background: #f0f2f4; text-decoration: none; }
+.appearance-controls { display: flex; gap: 5px; width: fit-content; margin: 5px auto; padding: 3px; border-radius: 999px; background: #e9ebef; }
+#avatar + .profile-options .appearance-controls button { display: grid; place-items: center; width: 30px; height: 30px; min-height: 30px; padding: 0; border-radius: 50%; background: transparent; }
+.appearance-controls button::before,.appearance-options button::before { content: ""; display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--swatch); border: 1px solid #0002; }
+.profile-options .appearance-controls button[aria-expanded=true] { background: white; }
+.appearance-options button { display: flex; align-items: center; gap: 8px; }
+.appearance-options button[aria-pressed=true]::after { content: "✓"; margin-inline-start: auto; }
